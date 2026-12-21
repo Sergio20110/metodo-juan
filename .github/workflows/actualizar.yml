@@ -4,6 +4,9 @@ on:
     - cron: '30 20 * * 1-5'
     - cron: '30 21 * * 1-5'
   workflow_dispatch: {}
+  push:
+    paths:
+      - '.github/workflows/actualizar.yml'
 permissions:
   contents: write
 jobs:
@@ -13,7 +16,7 @@ jobs:
       - name: Comprobar hora peninsular
         id: hora
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(TZ=Europe/Madrid date +%H)" = "22" ]; then
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$(TZ=Europe/Madrid date +%H)" = "22" ]; then
             echo "ejecutar=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@v4
