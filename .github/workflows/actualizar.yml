@@ -1,0 +1,35 @@
+name: Actualizar Método Juan
+on:
+  schedule:
+    - cron: '30 20 * * 1-5'
+    - cron: '30 21 * * 1-5'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comprobar hora peninsular
+        id: hora
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(TZ=Europe/Madrid date +%H)" = "22" ]; then
+            echo "ejecutar=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.hora.outputs.ejecutar == 'true'
+      - uses: actions/setup-python@v5
+        if: steps.hora.outputs.ejecutar == 'true'
+        with:
+          python-version: '3.12'
+      - name: Descargar cierres y recalcular
+        if: steps.hora.outputs.ejecutar == 'true'
+        run: python actualizar.py
+      - name: Publicar la foto del día
+        if: steps.hora.outputs.ejecutar == 'true'
+        run: |
+          git config user.name 'metodo-juan-bot'
+          git config user.email 'bot@users.noreply.github.com'
+          git add index.html
+          git diff --cached --quiet || git commit -m 'Foto del día 22:30'
+          git push
