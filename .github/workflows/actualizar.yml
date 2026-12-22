@@ -36,3 +36,5 @@ jobs:
           git add index.html
           git diff --cached --quiet || git commit -m 'Foto del día 22:30'
           git push
+
+# Actualización solicitada tras sustituir la página.
