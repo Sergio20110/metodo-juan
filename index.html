@@ -15,172 +15,314 @@
 <title>Método Juan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
 :root{
   color-scheme:light dark;
-  --bg:#f4f1e8; --surface:#fbf9f2; --surface2:#ece7d8; --text:#14231c; --dim:#5c6b62;
-  --border:#d8d2c2; --accent:#0c2b21; --on-accent:#f4f1e8;
-  --green:#1e9e62; --amber:#b56f00; --red:#c93a2e; --radius:14px;
-  --tabbar:64px;
+  --bg:#f3eddc; --surface:#fdfaf0; --surface2:#ece4cd; --text:#14261b; --dim:#3f5244;
+  --border:rgba(20,38,27,.14); --accent:#123a29; --accent2:#1d4d34; --on-accent:#f3eddc;
+  --lime:#9fd356; --green:#1e7a46; --amber:#9a6206; --amber-dot:#e8a33d; --red:#c23b2e;
+  --radius:18px; --tabbar:66px;
+  --shadow:0 10px 28px rgba(18,58,41,.10);
 }
 @media (prefers-color-scheme:dark){
-  :root{ --bg:#0a1712; --surface:#102019; --surface2:#16281f; --text:#e9e4d4; --dim:#93a398;
-    --border:#24382d; --accent:#d8e6c8; --on-accent:#0c2b21; --green:#2fbf7d; --amber:#f0a832; --red:#e05a4c; }
+  :root{ --bg:#0b1710; --surface:#122219; --surface2:#1a2f21; --text:#f0ead6; --dim:#b7c9ba;
+    --border:rgba(240,234,214,.15); --accent:#1d4d34; --accent2:#265f40; --on-accent:#f3eddc;
+    --green:#5fc98a; --amber:#eebd6b; --red:#f0836f; --shadow:0 10px 28px rgba(0,0,0,.28); }
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Archivo",system-ui,sans-serif;
-  padding-bottom:calc(var(--tabbar) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px)}
-button,input,select{font:inherit;min-height:44px}
+  padding-bottom:calc(var(--tabbar) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px)}
+button,input,select,textarea{font:inherit;min-height:44px}
 button{cursor:pointer}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-main{max-width:760px;margin:0 auto;padding:18px 16px 8px}
-.snapshot{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:14px;font-size:13px;color:var(--dim)}
-.snapshot strong{color:var(--text);font-size:16px}
+main{max-width:820px;margin:0 auto;padding:11px 16px 10px}
+.screen{display:none}
+.screen.active{display:block;animation:screen-in .24s ease}
+@keyframes screen-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.active{animation:none}html{scroll-behavior:auto}}
+.snapshot{display:flex;flex-wrap:wrap;gap:5px 9px;align-items:center;margin:0 0 9px;font-size:11.5px;color:var(--dim);font-weight:600}
+.snapshot strong{color:var(--text);font-size:13.5px;font-weight:900;letter-spacing:-.01em}
 .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);
-  border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--text)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+  border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:700;color:var(--text)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none}
+.screen-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:2px 2px 10px}
+.screen-head h1,.screen-head h2{margin:0;font-size:25px;font-weight:900;letter-spacing:-.025em;line-height:1.02}
+.screen-head p{margin:3px 0 0;color:var(--dim);font-size:13px;font-weight:600;line-height:1.35}
+.screen-head .head-note{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--dim);text-align:right;font-weight:600;flex:none;white-space:nowrap;padding-bottom:3px}
 form.search{display:flex;gap:8px}
-form.search input{flex:1;min-width:0;padding:12px 16px;border-radius:var(--radius);border:1px solid var(--border);
+form.search input{flex:1;min-width:0;padding:9px 14px;min-height:42px;border-radius:13px;border:1.5px solid var(--border);
   background:var(--surface);color:var(--text);font-family:"IBM Plex Mono",monospace;font-size:16px;text-transform:uppercase}
-form.search input::placeholder{text-transform:none;font-family:"Archivo",sans-serif;color:var(--dim)}
-.btn-accent{border:0;border-radius:var(--radius);background:var(--accent);color:var(--on-accent);padding:0 18px;font-weight:700}
-.btn-ghost{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);padding:8px 16px;font-weight:600}
-.error{color:var(--red);font-size:14px;margin:10px 2px 0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px;font-size:13px;color:var(--dim)}
-.chip{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;
-  padding:8px 14px;font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;min-height:40px}
+form.search input::placeholder{text-transform:none;font-family:"Archivo",sans-serif;color:var(--dim);font-weight:600}
+.btn-accent{border:0;border-radius:13px;background:var(--accent);color:var(--on-accent);padding:0 17px;min-height:42px;font-weight:800}
+.btn-ghost{border:1.5px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);padding:8px 16px;font-weight:700}
+.btn-danger{border:1.5px solid var(--red);border-radius:14px;background:var(--surface);color:var(--red);padding:8px 16px;font-weight:800}
+.error{color:var(--red);font-size:14px;font-weight:600;margin:10px 2px 0;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:8px 0 0;font-size:12.5px;color:var(--dim);font-weight:700}
+.chip{border:1.5px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;
+  padding:6px 12px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:700;min-height:34px}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;margin-top:16px}
-.card h2{margin:0 0 10px;font-size:18px}
-.card p{line-height:1.55;margin:8px 0}
-.head-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.head-row>div{min-width:0}
-.ticker{font-family:"IBM Plex Mono",monospace;font-size:26px;font-weight:600;letter-spacing:.02em}
-.name{color:var(--dim);font-size:14px;margin-top:2px}
-.price{font-family:"IBM Plex Mono",monospace;font-size:26px;font-weight:600;text-align:right}
-.change{font-family:"IBM Plex Mono",monospace;font-size:14px;text-align:right;margin-top:2px}
-.up{color:var(--green)} .down{color:var(--red)}
-.verdict{display:flex;gap:14px;align-items:center;margin:16px 0 6px;padding:14px;border-radius:var(--radius);background:var(--surface2)}
-.lights{display:flex;flex-direction:column;gap:5px;background:var(--accent);padding:8px;border-radius:10px;flex:none}
-@media (prefers-color-scheme:dark){.lights{background:#060f0b;border:1px solid var(--border)}}
-.light{width:16px;height:16px;border-radius:50%;opacity:.18}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:18px;margin-top:14px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 10px;font-size:19px;font-weight:900;letter-spacing:-.01em}
+.card p{line-height:1.58;margin:8px 0}
+.hero{position:relative;overflow:hidden;background:var(--accent);color:var(--on-accent);border-radius:26px;
+  padding:20px;margin-top:12px;box-shadow:0 16px 36px rgba(18,58,41,.24)}
+.hero::after{content:"";position:absolute;right:-64px;top:-70px;width:205px;height:205px;border-radius:50%;
+  border:36px solid rgba(159,211,86,.16);pointer-events:none}
+.hero-top,.hero-main,.hero-foot{position:relative;z-index:1}
+.hero-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.ticker{font-size:38px;font-weight:900;letter-spacing:-.025em;line-height:1}
+.name{color:rgba(243,237,220,.82);font-size:14px;font-weight:600;margin-top:5px;line-height:1.35}
+.score-box{text-align:right;flex:none}
+.score-box .score-num{font-family:"IBM Plex Mono",monospace;font-size:36px;font-weight:700;line-height:1}
+.score-box .score-lab{font-size:11.5px;font-weight:800;color:rgba(243,237,220,.82);margin-top:5px;letter-spacing:.02em}
+.hero-main{display:flex;gap:16px;align-items:center;margin-top:18px}
+.lights{display:flex;flex-direction:column;gap:5px;background:#0a1f14;padding:9px 8px;border-radius:999px;flex:none;
+  box-shadow:inset 0 0 0 1px rgba(243,237,220,.14)}
+.light{width:17px;height:17px;border-radius:50%;opacity:.16}
 .light.on{opacity:1}
-.light.r{background:#e05a4c}.light.a{background:#f0a832}.light.g{background:#2fbf7d}
-.verdict .state{font-size:19px;font-weight:800;line-height:1.2}
-.verdict .score{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--dim);margin-top:3px}
-.state-detail{color:var(--dim);line-height:1.55;margin:8px 0 0}
-.chart-wrap{margin:14px -6px 0}
+.light.r{background:#f0563f}.light.a{background:#f5b83d}.light.g{background:#57d977}
+.light.r.on{box-shadow:0 0 11px #f0563f}.light.a.on{box-shadow:0 0 11px #f5b83d}.light.g.on{box-shadow:0 0 11px #57d977}
+.hero-state{min-width:0}
+.hero-state .state{font-size:22px;font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hero-state .traffic{font-size:13.5px;font-weight:800;margin-top:4px}
+.hero-state .traffic.green{color:#57d977}
+.hero-state .traffic.amber{color:#f5b83d}
+.hero-state .traffic.red{color:#ff8a76}
+.hero-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:18px}
+.price{font-family:"IBM Plex Mono",monospace;font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.change{font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:700}
+.hero .change.up{color:var(--lime)} .hero .change.down{color:#ffb0a3}
+.up{color:var(--green)} .down{color:var(--red)}
+.hero-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero-foot span{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;
+  background:rgba(243,237,220,.13);border-radius:999px;padding:7px 11px}
+.state-detail{color:var(--dim);font-weight:550;line-height:1.58;margin:14px 2px 0}
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:14px 10px 12px;
+  margin-top:14px;box-shadow:var(--shadow)}
+.chart-wrap{margin:4px -2px 0}
 .chart-wrap svg{width:100%;height:auto;display:block}
-.range-row{display:flex;gap:8px;margin-top:10px}
-.range-row button{flex:1;border:1px solid var(--border);background:var(--surface);color:var(--text);
-  border-radius:10px;font-weight:600;font-size:13px;min-height:40px}
-.range-row button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--dim);margin-top:10px}
+.range-row{display:flex;gap:4px;background:var(--surface2);border-radius:13px;padding:4px;margin:2px 4px 8px}
+.range-row button{flex:1;border:0;background:transparent;color:var(--dim);border-radius:10px;
+  font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:13px;min-height:38px}
+.range-row button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 5px rgba(20,38,27,.16)}
+.legend{display:flex;flex-wrap:wrap;gap:7px 16px;font-size:12.5px;font-weight:650;color:var(--dim);margin:10px 6px 2px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-.sw{width:18px;height:0;border-top:2px solid;display:inline-block}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-@media (min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
-.stat{background:var(--surface2);border-radius:12px;padding:12px}
-.stat .k{font-size:12px;color:var(--dim);font-weight:600}
-.stat .v{font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:600;margin-top:4px}
-.stat .s{font-size:12px;color:var(--dim);margin-top:2px}
-h3.sec{font-size:15px;margin:22px 0 8px}
+.sw{width:18px;height:0;border-top:2.5px dashed;display:inline-block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media (min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px}
+.stat .k{font-size:12px;color:var(--dim);font-weight:800}
+.stat .v{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:700;margin-top:5px;letter-spacing:-.02em}
+.stat .s{font-size:12.5px;color:var(--dim);font-weight:600;margin-top:3px;line-height:1.4}
+h3.sec{font-size:17px;font-weight:900;margin:24px 2px 10px;letter-spacing:-.01em}
+details.fold{background:var(--surface);border:1px solid var(--border);border-radius:20px;margin-top:12px;overflow:hidden}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:16px;font-weight:900;font-size:15.5px;min-height:54px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"⌄";color:var(--dim);font-size:19px;line-height:1;transition:transform .22s}
+details.fold[open]>summary::after{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){details.fold>summary::after{transition:none}}
+.fold-body{padding:0 16px 16px;color:var(--dim);line-height:1.58}
+.fold-body p{margin:8px 0}
+.fold-body .card{box-shadow:none}
 ul.checks{list-style:none;margin:0;padding:0}
-ul.checks li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--border)}
-ul.checks li:first-child{border-top:0}
-.mark{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font-size:13px;font-weight:800;margin-top:1px}
-.mark.pass{background:var(--green);color:#fff}.mark.partial{background:var(--amber);color:#fff}
+ul.checks li{display:flex;gap:11px;padding:11px 0;border-top:1px solid var(--border)}
+ul.checks li:first-child{border-top:0;padding-top:2px}
+.mark{flex:none;width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:900;margin-top:1px}
+.mark.pass{background:var(--green);color:#fff}.mark.partial{background:var(--amber-dot);color:#241600}
 .mark.fail{background:var(--red);color:#fff}.mark.unknown{background:var(--surface2);color:var(--dim);border:1px solid var(--border)}
-.checks .lab{font-weight:700;font-size:14px}
-.checks .det{color:var(--dim);font-size:13px;line-height:1.45;margin-top:2px}
-ul.missing{margin:0;padding-left:20px;line-height:1.55;color:var(--dim)}
+.checks .lab{font-weight:800;font-size:14.5px;color:var(--text)}
+.checks .det{color:var(--dim);font-size:13.5px;font-weight:550;line-height:1.48;margin-top:2px}
+ul.missing{margin:0;padding-left:20px;line-height:1.58;color:var(--dim);font-weight:550}
 ul.missing li{margin:6px 0}
-.exit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.exit-panel{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:18px;margin-top:14px;box-shadow:var(--shadow)}
+.exit-panel h3{margin:0;font-size:19px;font-weight:900;letter-spacing:-.01em}
+.exit-intro{color:var(--dim);font-weight:550;line-height:1.58;margin:8px 0 0}
+.exit-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.exit-card{border-radius:19px;padding:15px;background:var(--surface2);min-width:0}
+.exit-card.primary{grid-column:1/-1;background:var(--accent);color:var(--on-accent);position:relative;overflow:hidden}
+.exit-card.primary::after{content:"";position:absolute;right:-48px;bottom:-72px;width:150px;height:150px;border-radius:50%;
+  border:28px solid rgba(159,211,86,.17);pointer-events:none}
+.exit-card .k{font-size:12px;font-weight:900;color:var(--dim);letter-spacing:.015em}
+.exit-card.primary .k{color:var(--lime)}
+.exit-card .big{font-family:"IBM Plex Mono",monospace;font-size:25px;font-weight:700;letter-spacing:-.03em;margin-top:6px;line-height:1.08}
+.exit-card.primary .big{font-size:36px;position:relative;z-index:1}
+.exit-card .sub{font-size:13px;font-weight:700;line-height:1.45;margin-top:6px;color:var(--dim)}
+.exit-card.primary .sub{color:rgba(243,237,220,.88);position:relative;z-index:1}
+.exit-card .pct{display:inline-flex;margin-top:10px;background:var(--lime);color:#10241a;border-radius:999px;
+  padding:6px 11px;font-weight:900;font-size:13px;position:relative;z-index:1}
+.strength-table{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.strength-cell{background:var(--surface2);border:1.5px solid transparent;border-radius:16px;padding:12px 10px;text-align:center}
+.strength-cell.on{border-color:var(--green);background:var(--surface)}
+.strength-cell .lab{font-size:12px;font-weight:900;color:var(--dim)}
+.strength-cell .val{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:700;margin-top:4px}
+.strength-cell .amt{font-size:11.5px;font-weight:700;color:var(--dim);margin-top:3px;line-height:1.35}
+.strength-math{margin-top:12px;background:var(--surface2);border-radius:18px;padding:15px}
+.strength-math h4{margin:0;font-size:14.5px;font-weight:900}
+.strength-math .math-intro{font-size:13px;color:var(--dim);font-weight:600;line-height:1.5;margin:5px 0 4px}
+.factor{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--border)}
+.factor:first-of-type{border-top:0}
+.factor .pts{flex:none;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:13px;border-radius:9px;
+  padding:4px 8px;min-width:42px;text-align:center;background:var(--surface);color:var(--dim)}
+.factor .pts.plus{background:var(--green);color:#fff}
+.factor .pts.minus{background:var(--red);color:#fff}
+.factor .f-lab{font-weight:800;font-size:13.5px}
+.factor .f-det{color:var(--dim);font-size:13px;font-weight:550;line-height:1.48;margin-top:1px}
+.math-total{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+  border-top:1.5px solid var(--border);padding-top:12px;margin-top:2px;font-weight:800;font-size:14px}
+.math-total .mono{font-size:15px}
+.exit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .field.wide{grid-column:1/-1}
-.field label{display:block;font-size:12px;font-weight:600;color:var(--dim);margin-bottom:6px}
-.field input,.field select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);
+.field label{display:block;font-size:12.5px;font-weight:800;color:var(--dim);margin-bottom:6px}
+.field input,.field select{width:100%;padding:10px 12px;border-radius:13px;border:1.5px solid var(--border);
   background:var(--surface);color:var(--text);font-family:"IBM Plex Mono",monospace;font-size:16px}
-.calc-out{margin-top:12px;background:var(--surface2);border-radius:12px;padding:12px 14px;line-height:1.6;font-size:14px}
-details{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
-summary{font-weight:700;cursor:pointer;padding:8px 0;min-height:40px}
-.watch-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:28px}
-.watch-head h2{margin:0;font-size:20px}
-.best{color:var(--dim);font-size:13px;margin:0}
-ul.watch{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
-@media (min-width:560px){ul.watch{grid-template-columns:1fr 1fr}}
-ul.watch li{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;
-  display:flex;gap:12px;align-items:center;cursor:pointer;min-height:64px}
-ul.watch li:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.calc-out{margin-top:12px;background:var(--surface2);border-radius:16px;padding:13px 15px;line-height:1.62;font-size:14px;font-weight:550}
+.decision-note{font-size:13px;font-weight:700;color:var(--dim);line-height:1.5;margin:12px 2px 0}
+.watch-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+ul.watch{list-style:none;margin:0;padding:0}
+ul.watch li{display:flex;gap:11px;align-items:center;padding:13px 14px;cursor:pointer;min-height:66px;border-bottom:1px solid var(--border)}
+ul.watch li:last-child{border-bottom:0}
+ul.watch li:active{background:var(--surface2)}
+ul.watch li:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
 .w-dot{width:14px;height:14px;border-radius:50%;flex:none}
+.w-dot.green{background:#2fae57;box-shadow:0 0 0 5px rgba(47,174,87,.18)}
+.w-dot.amber{background:var(--amber-dot);box-shadow:0 0 0 5px rgba(232,163,61,.20)}
+.w-dot.red{background:#e05d4f;box-shadow:0 0 0 5px rgba(224,93,79,.18)}
 .w-main{flex:1;min-width:0}
-.w-sym{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:16px}
-.w-state{color:var(--dim);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.w-right{text-align:right}
-.w-price{font-family:"IBM Plex Mono",monospace;font-weight:600}
-.w-score{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--dim);margin-top:2px}
-.foot-note{color:var(--dim);font-size:13px;line-height:1.55;margin-top:12px}
-ol.steps{margin:8px 0;padding-left:22px;line-height:1.6}
+.w-sym{font-size:16px;font-weight:900}
+.w-state{color:var(--dim);font-size:12.5px;font-weight:600;margin-top:2px;line-height:1.35}
+.w-right{text-align:right;flex:none;white-space:nowrap}
+.w-price{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:14.5px}
+.w-change{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;margin-top:2px}
+.w-score{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:13px;background:var(--surface2);
+  border-radius:10px;padding:7px 8px;min-width:46px;text-align:center;flex:none}
+.best{color:var(--dim);font-size:13.5px;font-weight:700;margin:0 2px 12px;line-height:1.45}
+.foot-note{color:var(--dim);font-size:13.5px;font-weight:550;line-height:1.58;margin-top:12px}
+ol.steps{margin:8px 0;padding-left:22px;line-height:1.62}
 ol.steps li{margin:8px 0}
-pre.code{background:#0c2b21;color:#e9e4d4;border-radius:12px;padding:14px;overflow-x:auto;
+pre.code{background:#0c2b21;color:#e9e4d4;border-radius:15px;padding:14px;overflow-x:auto;
   font-family:"IBM Plex Mono",monospace;font-size:12px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
 @media (prefers-color-scheme:dark){pre.code{background:#060f0b;border:1px solid var(--border)}}
-.copy-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.disclaimer{color:var(--dim);font-size:12px;line-height:1.55;margin-top:24px}
-nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);
-  border-top:1px solid var(--border);display:flex;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-nav.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  min-height:var(--tabbar);color:var(--dim);text-decoration:none;font-size:11px;font-weight:700;padding:6px 0}
-nav.tabbar a svg{width:22px;height:22px}
-nav.tabbar a.active{color:var(--text)}
+.copy-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.disclaimer{color:var(--dim);font-size:12.5px;font-weight:550;line-height:1.58;margin:22px 4px 0}
+nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+  padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--border)}
+nav.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-height:52px;color:var(--dim);text-decoration:none;font-size:11.5px;font-weight:800;border-radius:15px}
+nav.tabbar .tic{width:48px;height:29px;border-radius:999px;display:grid;place-items:center}
+nav.tabbar a svg{width:21px;height:21px}
+nav.tabbar a.active{color:var(--green)}
+nav.tabbar a.active .tic{background:var(--accent);color:var(--lime);box-shadow:0 4px 12px rgba(18,58,41,.32)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-section{scroll-margin-top:12px}
-.pf-note{background:var(--surface2);border-radius:12px;padding:12px 14px;line-height:1.55;font-size:14px}
-.pf-warning{border:1px solid var(--amber);border-radius:12px;padding:12px 14px;line-height:1.55;font-size:14px;margin-top:12px}
+.balance{position:relative;overflow:hidden;background:var(--accent);color:var(--on-accent);border-radius:26px;
+  padding:20px;box-shadow:0 16px 36px rgba(18,58,41,.24)}
+.balance::after{content:"";position:absolute;right:-72px;bottom:-96px;width:215px;height:215px;border-radius:50%;
+  border:37px solid rgba(159,211,86,.15);pointer-events:none}
+.balance .lbl{font-size:12.5px;font-weight:800;color:rgba(243,237,220,.82);position:relative;z-index:1}
+.balance .total{font-family:"IBM Plex Mono",monospace;font-size:37px;font-weight:700;letter-spacing:-.035em;line-height:1.05;margin-top:6px;position:relative;z-index:1}
+.balance .perf{font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:700;margin-top:7px;color:var(--lime);position:relative;z-index:1}
+.balance .perf.neg{color:#ffb0a3}
+.balance .perf span{color:rgba(243,237,220,.78);font-family:"Archivo",sans-serif;font-size:12.5px;font-weight:700}
+.balance-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px;position:relative;z-index:1}
+.balance-grid div{background:rgba(243,237,220,.11);border-radius:15px;padding:11px;min-width:0}
+.balance-grid span{font-size:10.5px;font-weight:800;color:rgba(243,237,220,.78);display:block;line-height:1.3}
+.balance-grid b{font-family:"IBM Plex Mono",monospace;font-size:13.5px;display:block;margin-top:5px;white-space:nowrap}
+.alloc-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:17px;margin-top:14px;box-shadow:var(--shadow)}
+.alloc-card h3{margin:0 0 12px;font-size:16px;font-weight:900}
+.alloc-bar{display:flex;height:15px;border-radius:999px;overflow:hidden;background:var(--surface2)}
+.alloc-bar span{display:block;height:100%;min-width:2px}
+.alloc-legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:13px}
+.alloc-legend div{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;min-width:0}
+.alloc-legend i{width:11px;height:11px;border-radius:3.5px;flex:none}
+.alloc-legend b{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap}
+.pf-note{background:var(--surface2);border-radius:16px;padding:13px 15px;line-height:1.55;font-size:14px;font-weight:550}
+.pf-warning{border:1.5px solid var(--amber-dot);border-radius:16px;padding:13px 15px;line-height:1.55;font-size:14px;font-weight:550;margin-top:12px}
 .pf-warning strong{color:var(--amber)}
-.pf-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
-.pf-pos{background:var(--surface2);border-radius:16px;padding:14px}
-.pf-pos .grid{margin-top:12px}
-.pf-pos .stat{background:var(--surface)}
-.pf-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.pf-sym{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600}
-.pf-name{color:var(--dim);font-size:13px;margin-top:2px}
-.pf-value{font-family:"IBM Plex Mono",monospace;font-size:18px;font-weight:600;text-align:right}
-.pf-result{font-family:"IBM Plex Mono",monospace;font-size:13px;text-align:right;margin-top:2px}
-.pf-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pos-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;overflow:hidden;margin-top:14px;box-shadow:var(--shadow)}
+.pf-list{list-style:none;margin:0;padding:0}
+.pf-pos{border-bottom:1px solid var(--border)}
+.pf-pos:last-child{border-bottom:0}
+.pf-pos>details>summary{list-style:none;cursor:pointer;padding:13px 15px;min-height:62px}
+.pf-pos>details>summary::-webkit-details-marker{display:none}
+.pf-row{display:flex;gap:12px;align-items:center}
+.pf-avatar{width:40px;height:40px;border-radius:13px;background:var(--surface2);display:grid;place-items:center;
+  font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:11px;flex:none;text-align:center}
+.pf-main{flex:1;min-width:0}
+.pf-sym{font-size:15.5px;font-weight:900}
+.pf-name{color:var(--dim);font-size:12.5px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-value{font-family:"IBM Plex Mono",monospace;font-size:14.5px;font-weight:700;text-align:right}
+.pf-result{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;text-align:right;margin-top:2px}
+.pf-meta{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0 52px}
 .badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);
-  border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700}
-.badge .w-dot{width:9px;height:9px}
-.badge.warn{color:var(--amber);border-color:var(--amber)}
+  border-radius:999px;padding:4px 9px;font-size:11.5px;font-weight:800;color:var(--dim)}
+.badge .w-dot{width:9px;height:9px;box-shadow:none}
+.badge.warn{color:var(--amber);border-color:var(--amber-dot)}
 .badge.bad{color:var(--red);border-color:var(--red)}
 .badge.good{color:var(--green);border-color:var(--green)}
-.pf-tools{display:grid;gap:12px;margin-top:16px}
-.pf-tool{border-top:1px solid var(--border);padding-top:4px}
-.pf-tool summary{font-size:15px}
-textarea.pf-text{width:100%;min-height:150px;resize:vertical;padding:12px;border-radius:12px;border:1px solid var(--border);
+.pf-detail{padding:2px 15px 16px}
+.pf-detail .grid{margin-top:8px}
+.pf-detail .stat{background:var(--surface2);border:0;padding:12px}
+.pf-detail .stat .v{font-size:16px}
+.pf-tools{display:grid;gap:0;margin-top:6px}
+textarea.pf-text{width:100%;min-height:150px;resize:vertical;padding:12px;border-radius:15px;border:1.5px solid var(--border);
   background:var(--surface);color:var(--text);font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.5}
 .pf-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .pf-form .wide{grid-column:1/-1}
-.pf-check{display:flex;gap:10px;align-items:flex-start;line-height:1.45;font-size:14px;margin-top:12px}
-.pf-check input{width:22px;height:22px;min-height:22px;flex:none;margin-top:1px}
-.pf-log{margin:8px 0 0;padding-left:20px;line-height:1.55;color:var(--dim);font-size:14px}
+.pf-check{display:flex;gap:10px;align-items:flex-start;line-height:1.48;font-size:14px;font-weight:650;margin-top:12px}
+.pf-check input{width:22px;height:22px;min-height:22px;flex:none;margin-top:1px;accent-color:var(--accent2)}
+.pf-log{margin:8px 0 0;padding-left:20px;line-height:1.58;color:var(--dim);font-size:14px;font-weight:550}
 .pf-log li{margin:5px 0}
-.btn-danger{border:1px solid var(--red);border-radius:var(--radius);background:var(--surface);color:var(--red);padding:8px 16px;font-weight:700}
-@media (max-width:420px){nav.tabbar a{font-size:10px}.pf-value{font-size:16px}}
+.dca-strip{display:flex;gap:13px;align-items:center;background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:15px;margin-top:14px;box-shadow:var(--shadow)}
+.dca-strip .ic{width:43px;height:43px;border-radius:14px;background:var(--accent);color:var(--lime);display:grid;place-items:center;flex:none}
+.dca-strip b{font-size:14.5px;display:block}
+.dca-strip p{font-size:12.5px;color:var(--dim);font-weight:600;line-height:1.45;margin:2px 0 0}
+.settings-group{display:grid;gap:0}
+.settings-group details.fold{margin-top:12px}
+.version{text-align:center;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;color:var(--dim);padding:18px 0 2px}
+.co-badge{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;
+  font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:13px;letter-spacing:.02em;color:#fdfaf0}
+.co-wrap{position:relative;flex:none;display:block}
+.co-wrap .w-dot{position:absolute;right:-3px;bottom:-3px;width:13px;height:13px;
+  border:2.5px solid var(--surface);box-shadow:none}
+.chart-wrap{touch-action:pan-y;cursor:crosshair;border-radius:12px}
+.chart-wrap:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.chart-readout{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;line-height:1.55;
+  background:var(--surface2);border-radius:12px;padding:9px 12px;margin:0 4px 6px;min-height:58px}
+.chart-readout strong{font-family:"Archivo",sans-serif;font-size:13.5px;font-weight:900}
+.chart-readout .chart-hint{color:var(--dim);font-family:"Archivo",sans-serif;font-size:11.5px;font-weight:700}
+.evo-card .range-row{margin:0 0 8px}
+.evo-summary{font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:700;margin:4px 2px 0}
+.evo-summary span{font-family:"Archivo",sans-serif;font-size:12.5px;font-weight:700;color:var(--dim)}
+@media (max-width:430px){
+  main{padding-left:13px;padding-right:13px}
+  .ticker{font-size:34px}.price{font-size:34px}.score-box .score-num{font-size:31px}
+  .hero-state .state{font-size:20px}
+  .balance .total{font-size:33px}
+  .balance-grid b{font-size:12px}
+  .alloc-legend{grid-template-columns:1fr}
+  .pf-meta{margin-left:0}
+  .exit-card .big{font-size:22px}.exit-card.primary .big{font-size:33px}
+}
 </style>
 </head>
 <body>
 <main>
   <div class="snapshot">
     <strong>Método Juan</strong>
-    <span class="pill"><span class="dot"></span>Foto al cierre del lunes 21 de diciembre de 2026</span>
-    <span>15 valores · lectura técnica, no recomendación</span>
+    <span class="pill"><span class="dot"></span><span id="snapshot-label">Foto al cierre del último cierre disponible</span></span>
+    <span id="snapshot-count">15 valores · lectura técnica, no recomendación</span>
   </div>
 
-  <section id="lectura" aria-label="Lectura de un valor">
+  <section id="lectura" class="screen active" aria-label="Lectura de un valor">
+    <div class="screen-head">
+      <div><h1>Lectura</h1><p>Semáforo, niveles y plan de salida.</p></div>
+      <div class="head-note">cierre diario</div>
+    </div>
     <form class="search" id="search-form">
       <label class="sr-only" for="ticker">Ticker a analizar</label>
       <input id="ticker" placeholder="Ticker: MA, AMZN, INTC, SAN.MC…" autocapitalize="characters" autocorrect="off" autocomplete="off" maxlength="20" />
@@ -191,72 +333,103 @@ textarea.pf-text{width:100%;min-height:150px;resize:vertical;padding:12px;border
     <div id="reading"></div>
   </section>
 
-  <section id="lista" aria-label="Lista de seguimiento">
-    <div class="watch-head">
-      <h2>Lista de seguimiento</h2>
-      <p class="best" id="best"></p>
+  <section id="lista" class="screen" aria-label="Lista de seguimiento" hidden>
+    <div class="screen-head">
+      <div><h2>Lista</h2><p>Ordenada por puntuación «ahora sí».</p></div>
+      <div class="head-note">toca un valor</div>
     </div>
-    <ul class="watch" id="watchlist"></ul>
-    <p class="foot-note">Ordenada por puntuación «ahora sí». Toca un valor para ver su lectura completa. Barrick se lee en Toronto (ABX.TO, CAD) y Santander en Madrid (SAN.MC, €); el resto, en dólares.</p>
+    <p class="best" id="best"></p>
+    <div class="watch-card"><ul class="watch" id="watchlist"></ul></div>
+    <p class="foot-note">El punto de color es el semáforo del método. Barrick se lee en Toronto (ABX.TO, CAD) y Santander en Madrid (SAN.MC, €); el resto, en dólares.</p>
   </section>
 
-  <section id="cartera" class="card" aria-label="Mi cartera">
-    <h2>Mi cartera</h2>
+  <section id="cartera" class="screen" aria-label="Mi cartera" hidden>
+    <div class="screen-head">
+      <div><h2>Cartera</h2><p>Saldo, distribución y posiciones.</p></div>
+      <div class="head-note">solo en tu móvil</div>
+    </div>
     <div id="cartera-content"></div>
   </section>
 
-  <section id="instalar" class="card" aria-label="Instalar en el iPhone">
-    <h2>Llevarlo en el iPhone como una app</h2>
-    <p>Esto es una <strong>PWA</strong>: una web que se instala en la pantalla de inicio con su icono y se abre a pantalla completa, sin barra del navegador. En iPhone no hay APK (eso es Android) y una app de la App Store exigiría cuenta de desarrollador de pago; la PWA es la vía limpia.</p>
-    <ol class="steps">
-      <li>Abre esta página en <strong>Safari</strong> en tu iPhone (tiene que ser Safari, no Chrome).</li>
-      <li>Toca el botón <strong>Compartir</strong> (el cuadrado con la flecha hacia arriba).</li>
-      <li>Elige <strong>«Añadir a pantalla de inicio»</strong> y confirma con «Añadir».</li>
-      <li>Te quedará el icono del Método Juan junto a tus apps. Ábrelo desde ahí: entra directo, a pantalla completa.</li>
-    </ol>
-    <p class="foot-note" id="install-note">Si estás en Android o en el ordenador con Chrome, el navegador puede ofrecerte instalarla directamente:</p>
-    <div class="copy-row"><button class="btn-ghost" id="install-btn" hidden>Instalar la app</button></div>
-  </section>
-
-  <section id="github" class="card" aria-label="Actualización diaria con GitHub">
-    <h2>Actualización cada día a las 22:30</h2>
-    <p>Esta copia que estás viendo lleva la foto fijada al cierre del viernes 18: dentro de Muse no se puede programar una descarga diaria. La forma de que se actualice sola es la que planteaste: <strong>el código en un repositorio de GitHub</strong> y una tarea automática de GitHub Actions que cada día laborable a las <strong>22:30, hora peninsular</strong>, descarga los cierres, recalcula semáforos, niveles y el stop actual, y publica la página nueva. Tu icono del iPhone abrirá siempre la foto del día.</p>
-    <p>El kit completo son tres piezas: esta misma página como <span class="mono">index.html</span>, un script que refresca los datos y el flujo de GitHub Actions. Aquí tienes el flujo listo para copiar a <span class="mono">.github/workflows/actualizar.yml</span> de tu repositorio:</p>
-    <p>Tu pestaña <strong>«Mi cartera»</strong> no forma parte del repositorio: las posiciones se guardan solo en el almacén local del navegador/app de tu móvil, así que la actualización de las 22:30 y la sustitución del <span class="mono">index.html</span> en el mismo dominio no las borran ni las publican. El botón de descargar esta página también vacía la cartera antes de generar el archivo.</p>
-    <pre class="code" id="workflow-code"></pre>
-    <div class="copy-row">
-      <button class="btn-ghost" data-copy="workflow-code">Copiar el flujo de GitHub Actions</button>
+  <section id="ajustes" class="screen" aria-label="Ajustes" hidden>
+    <div class="screen-head">
+      <div><h2>Ajustes</h2><p>Instalación, actualización, copias y método.</p></div>
+      <div class="head-note">2.1</div>
     </div>
-    <p>Y esta es la tercera pieza, el script <span class="mono">actualizar.py</span> que el flujo ejecuta: descarga los cierres de los 15 valores, sustituye la foto dentro de <span class="mono">index.html</span> y actualiza la fecha de la cabecera. Va en la raíz del repositorio, junto a la página. Para añadir un valor, se mete su ticker en la lista del script.</p>
-    <pre class="code" id="script-code"></pre>
-    <div class="copy-row">
-      <button class="btn-ghost" data-copy="script-code">Copiar actualizar.py</button>
-      <button class="btn-ghost" id="download-script">Descargar actualizar.py</button>
-      <button class="btn-ghost" id="download-page">Descargar esta página (index.html)</button>
+
+    <div class="settings-group">
+      <details class="fold" id="instalar">
+        <summary>Instalar en el iPhone</summary>
+        <div class="fold-body">
+          <p>Esto es una <strong>PWA</strong>: una web que se instala en la pantalla de inicio con su icono y se abre a pantalla completa, sin barra del navegador. En iPhone no hay APK (eso es Android) y una app de la App Store exigiría cuenta de desarrollador de pago; la PWA es la vía limpia.</p>
+          <ol class="steps">
+            <li>Abre esta página en <strong>Safari</strong> en tu iPhone (tiene que ser Safari, no Chrome).</li>
+            <li>Toca el botón <strong>Compartir</strong> (el cuadrado con la flecha hacia arriba).</li>
+            <li>Elige <strong>«Añadir a pantalla de inicio»</strong> y confirma con «Añadir».</li>
+            <li>Te quedará el icono del Método Juan junto a tus apps. Ábrelo desde ahí: entra directo, a pantalla completa.</li>
+          </ol>
+          <p class="foot-note" id="install-note">Si estás en Android o en el ordenador con Chrome, el navegador puede ofrecerte instalarla directamente:</p>
+          <div class="copy-row"><button class="btn-ghost" id="install-btn" hidden>Instalar la app</button></div>
+        </div>
+      </details>
+
+      <details class="fold" id="github">
+        <summary>Actualización diaria · 22:30</summary>
+        <div class="fold-body">
+          <p>La foto de cierres se renueva con <strong>el código en un repositorio de GitHub</strong> y una tarea automática de GitHub Actions que cada día laborable a las <strong>22:30, hora peninsular</strong>, descarga los cierres, recalcula semáforos, niveles y el stop actual, y publica la página nueva. Tu icono del iPhone abrirá siempre la foto del día.</p>
+          <p>El kit completo son tres piezas: esta misma página como <span class="mono">index.html</span>, un script que refresca los datos y el flujo de GitHub Actions. Aquí tienes el flujo listo para copiar a <span class="mono">.github/workflows/actualizar.yml</span> de tu repositorio:</p>
+          <p>Tu pestaña <strong>«Cartera»</strong> no forma parte del repositorio: las posiciones se guardan solo en el almacén local del navegador/app de tu móvil, así que la actualización de las 22:30 y la sustitución del <span class="mono">index.html</span> en el mismo dominio no las borran ni las publican. El botón de descargar esta página también vacía la cartera antes de generar el archivo.</p>
+          <pre class="code" id="workflow-code"></pre>
+          <div class="copy-row">
+            <button class="btn-ghost" data-copy="workflow-code">Copiar el flujo de GitHub Actions</button>
+          </div>
+          <p>Y esta es la tercera pieza, el script <span class="mono">actualizar.py</span> que el flujo ejecuta: descarga los cierres de los valores de la lista, sustituye la foto dentro de <span class="mono">index.html</span> y actualiza la fecha de la cabecera. Va en la raíz del repositorio, junto a la página. Para añadir un valor, se mete su ticker en la lista del script.</p>
+          <pre class="code" id="script-code"></pre>
+          <div class="copy-row">
+            <button class="btn-ghost" data-copy="script-code">Copiar actualizar.py</button>
+            <button class="btn-ghost" id="download-script">Descargar actualizar.py</button>
+            <button class="btn-ghost" id="download-page">Descargar esta página (index.html)</button>
+          </div>
+          <p class="foot-note">Estructura del repositorio: <span class="mono">index.html</span> y <span class="mono">actualizar.py</span> en la raíz, el flujo en <span class="mono">.github/workflows/actualizar.yml</span>, y GitHub Pages activado desde la rama principal. Con eso, cada laborable a las 22:30 la foto se renueva sola.</p>
+          <p class="foot-note" id="copy-feedback" role="status"></p>
+          <p>Con GitHub Pages activado en el repositorio, la PWA queda publicada en tu propia dirección de <span class="mono">github.io</span>, instalable igual que esta y con la foto renovada cada noche tras el cierre de Wall Street. Los datos son de cierre diario, como el análisis de las 22:30; cotización intradía en vivo ya pediría una fuente de pago.</p>
+        </div>
+      </details>
+
+      <details class="fold" id="copias">
+        <summary>Copias de seguridad de la cartera</summary>
+        <div class="fold-body">
+          <p>Tu cartera vive solo en el almacén local de este navegador/app y este dominio: no va dentro del <span class="mono">index.html</span>, no se sube a GitHub y quien abra tu enlace no la ve. Al sustituir el HTML en el mismo dominio se conserva.</p>
+          <p>Si cambias de móvil, de navegador o borras sus datos, necesitarás el respaldo. Genéralo desde la pestaña Cartera y guárdalo en un sitio privado: contiene tus posiciones.</p>
+          <div class="copy-row"><button class="btn-ghost" type="button" id="go-export">Ir a generar el respaldo</button></div>
+        </div>
+      </details>
+
+      <details class="fold" id="como-lee">
+        <summary>Cómo lee el Método Juan</summary>
+        <div class="fold-body">
+          <p>Detecta soportes y resistencias agrupando los máximos y mínimos de las últimas 60 sesiones. Si el precio rompió una resistencia al cierre en las últimas 15 sesiones y la aguanta, ese nivel pasa a ser soporte e invalidación. El volumen relativo compara la última sesión con la media de las 20 anteriores.</p>
+          <p>El semáforo solo se pone <strong>verde</strong> si hay confirmación al cierre, la distancia a la invalidación es de un 4,5 % o menos y se cumplen al menos 5 de los 6 puntos del criterio «ahora sí»: nivel claro, confirmación al cierre, volumen coherente, distancia corta, sin catalizador binario inmediato y contexto a favor. El catalizador no se ve en el gráfico: lo marcas tú en la calibración de cada valor.</p>
+          <p>La salida es <strong>híbrida</strong> y manda tanto como la entrada. <strong>1R es el riesgo inicial</strong> —entrada menos stop inicial— y queda fijo: aunque el stop actual suba con bases nuevas, el parcial en 2R inicial y la referencia de 3R inicial no se encogen. Al llegar a 2R se vende un tercio si el movimiento llega fuerte, la mitad si llega normal y dos tercios si llega flojo; en posiciones pequeñas (1.000 € o menos) el parcial no baja del 50 %, para que las comisiones no se coman el gesto. La fuerza no se elige a ojo: se calcula con la foto del día y el volumen manda, pesando el doble que el resto. Volumen relativo de 1,2× o más subiendo suma 2 puntos; por debajo de 0,8× resta 2 (y volumen alto cerrando en rojo también resta, porque es vendedor); entre medias, neutro. Cerrar en la parte alta del rango del día, tener la resistencia rota y aguantada al cierre y el semáforo en verde suman 1 punto cada uno, y sus contrarios restan 1. Con +3 o más llega fuerte, con −3 o menos flojo, y en medio normal. La clasificación se recalcula con cada foto diaria y se fija con los datos del día en que el precio toque 2R; mientras tanto se muestra como «si llegara hoy así». Puedes forzar otra fuerza en el selector, pero por defecto manda la matemática. El resto sigue corriendo sin objetivo fijo, con stop al cierre bajo la base vigente. Nada de aguantar hasta recuperar.</p>
+          <p>Esos son los precios del plan fijado al entrar, no una orden: la decisión de vender es tuya.</p>
+          <p>El gráfico es deslizable: pasa el dedo (o el ratón) sobre las velas y verás fecha, apertura, máximo, mínimo, cierre y volumen de cada sesión. Y la cartera guarda un punto de su valor con cada foto diaria desde que la importas, para dibujar su evolución semanal, mensual y anual sin inventar el pasado.</p>
+          <p>Ojo con el volumen en vencimientos de derivados y rebalanceos: viene inflado y confirma menos.</p>
+        </div>
+      </details>
     </div>
-    <p class="foot-note">Estructura del repositorio: <span class="mono">index.html</span> y <span class="mono">actualizar.py</span> en la raíz, el flujo en <span class="mono">.github/workflows/actualizar.yml</span>, y GitHub Pages activado desde la rama principal. Con eso, cada laborable a las 22:30 la foto se renueva sola.</p>
-    <p class="foot-note" id="copy-feedback" role="status"></p>
-    <p>Con GitHub Pages activado en el repositorio, la PWA queda publicada en tu propia dirección de <span class="mono">github.io</span>, instalable igual que esta y con la foto renovada cada noche tras el cierre de Wall Street. Los datos serían de cierre diario, como el análisis de las 22:30; cotización intradía en vivo ya pediría una fuente de pago.</p>
-  </section>
 
-  <section class="card" aria-label="Cómo lee el Método Juan">
-    <h2>Cómo lee el Método Juan</h2>
-    <p>Detecta soportes y resistencias agrupando los máximos y mínimos de las últimas 60 sesiones. Si el precio rompió una resistencia al cierre en las últimas 15 sesiones y la aguanta, ese nivel pasa a ser soporte e invalidación. El volumen relativo compara la última sesión con la media de las 20 anteriores.</p>
-    <p>El semáforo solo se pone <strong>verde</strong> si hay confirmación al cierre, la distancia a la invalidación es de un 4,5 % o menos y se cumplen al menos 5 de los 6 puntos del criterio «ahora sí»: nivel claro, confirmación al cierre, volumen coherente, distancia corta, sin catalizador binario inmediato y contexto a favor. El catalizador no se ve en el gráfico: lo marcas tú en la calibración de cada valor.</p>
-    <p>La salida es <strong>híbrida</strong> y manda tanto como la entrada. <strong>1R es el riesgo inicial</strong> —entrada menos stop inicial— y queda fijo: aunque el stop actual suba con bases nuevas, el parcial en 2R inicial y la referencia de 3R inicial no se encogen. Al llegar a 2R se vende un tercio si el movimiento llega fuerte, la mitad si llega normal y dos tercios si llega flojo; en posiciones pequeñas (1.000 € o menos) el parcial no baja del 50 %, para que las comisiones no se coman el gesto. El resto sigue corriendo sin objetivo fijo, con stop al cierre bajo la base vigente. Nada de aguantar hasta recuperar.</p>
-    <p>Ojo con el volumen en vencimientos de derivados y rebalanceos: viene inflado y confirma menos. El viernes 18 fue vencimiento trimestral.</p>
+    <p class="disclaimer">Lectura técnica automática sobre cierres diarios, con fines de aprendizaje. No es una recomendación de compra o venta ni asesoramiento financiero. La decisión de operar, y su riesgo, son tuyos.</p>
+    <p class="version">Método Juan 2.1</p>
   </section>
-
-  <p class="disclaimer">Lectura técnica automática sobre cierres diarios, con fines de aprendizaje. No es una recomendación de compra o venta ni asesoramiento financiero. La decisión de operar, y su riesgo, son tuyos.</p>
 </main>
 
-<nav class="tabbar" aria-label="Secciones">
-  <a href="#lectura" data-tab="lectura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M3 21h18"/></svg>Lectura</a>
-  <a href="#lista" data-tab="lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Lista</a>
-  <a href="#cartera" data-tab="cartera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg>Cartera</a>
-  <a href="#instalar" data-tab="instalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Instalar</a>
-  <a href="#github" data-tab="github"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>22:30</a>
+<nav class="tabbar" aria-label="Pantallas">
+  <a href="#lectura" data-tab="lectura" class="active"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M3 21h18"/></svg></span>Lectura</a>
+  <a href="#lista" data-tab="lista"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>Lista</a>
+  <a href="#cartera" data-tab="cartera"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg></span>Cartera</a>
+  <a href="#ajustes" data-tab="ajustes"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>Ajustes</a>
 </nav>
+
 
 <script>
 "use strict";
@@ -657,6 +830,15 @@ function analyze(barsIn, override) {
     checks,
     missing,
     manualLevels,
+    confirmedClose,
+    brokenLevel: broken?.level ?? null,
+    heldSinceBreak,
+    dippedBelow,
+    barelyAbove,
+    nearResistance,
+    lastOpen: last.open,
+    lastHigh: last.high,
+    lastLow: last.low,
     // Riesgo si se entrara hoy al cierre; el 1R de una operación abierta se fija
     // con su entrada y su stop inicial en el plan de salida, no con este valor.
     currentRiskPerShare: invalidationVal != null && price > invalidationVal ? price - invalidationVal : null
@@ -685,21 +867,122 @@ function fmtN(n, cur) {
 }
 function fmtScore(n) { return n.toLocaleString("es-ES", { maximumFractionDigits: 1 }); }
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+// Distintivos propios por empresa: iniciales con color estable por ticker.
+// Sin logos de terceros ni servicios externos: nunca se rompen ni caducan.
+var COMPANY_BADGES = {
+  NVDA: ["NV", "#4a7c14"], ORCL: ["OR", "#b02a1e"], GOOGL: ["GO", "#2f62b8"],
+  RKLB: ["RK", "#232946"], VST: ["VS", "#b85c10"], SMCI: ["SM", "#0e7c86"],
+  MRVL: ["MR", "#6a4fa3"], INTC: ["IN", "#0b5fa5"], "ABX.TO": ["AB", "#8a6d10"],
+  "SAN.MC": ["SA", "#c8102e"], MSFT: ["MS", "#1f7a5c"], AVGO: ["AV", "#8e2f56"],
+  MA: ["MA", "#9c3d1e"], AMZN: ["AM", "#b35c0a"], PANW: ["PA", "#5f3a8c"]
+};
+var BADGE_PALETTE = ["#123a29", "#2f62b8", "#8e2f56", "#0e7c86", "#b85c10",
+  "#6a4fa3", "#7a4a12", "#1f7a5c", "#9c3d1e", "#3d5a80"];
+function companyBadge(sym) {
+  var known = COMPANY_BADGES[sym];
+  if (known) return { initials: known[0], color: known[1] };
+  var clean = String(sym).replace(/[^A-Z0-9]/g, "");
+  var hash = 0;
+  for (var i = 0; i < clean.length; i++) hash = (hash * 31 + clean.charCodeAt(i)) >>> 0;
+  return { initials: clean.slice(0, 2) || "?", color: BADGE_PALETTE[hash % BADGE_PALETTE.length] };
+}
+function badgeHTML(sym) {
+  var b = companyBadge(sym);
+  return '<span class="co-badge" style="background:' + b.color + '" aria-hidden="true">' + esc(b.initials) + "</span>";
+}
 function planFor(sym, a) {
   if (!state.plans[sym]) {
+    var pos = null;
+    if (typeof portfolio !== "undefined" && portfolio && portfolio.positions) {
+      pos = portfolio.positions.filter(function (x) { return x.ticker === sym; })[0] || null;
+    }
+    var entry = a.price;
+    if (pos && pos.avgListing != null && DATA[sym] && pos.avgListingCurrency === DATA[sym].currency) {
+      entry = pos.avgListing;
+    } else if (pos && pos.avgUsd != null && DATA[sym] && DATA[sym].currency === "USD") {
+      entry = pos.avgUsd;
+    }
     state.plans[sym] = {
-      entry: a.price, initialStop: a.invalidation,
-      positionEur: null, riskEur: 30, strength: "normal"
+      entry: entry,
+      initialStop: a.invalidation != null && a.invalidation < entry ? a.invalidation : null,
+      positionEur: pos ? pos.investedEur : null,
+      fromPortfolio: !!pos,
+      riskEur: 30, strength: "auto"
     };
   }
   return state.plans[sym];
 }
+// Fuerza al llegar a 2R: no se elige, se calcula con la foto del día.
+// El volumen relativo manda (pesa el doble); el resto confirma o resta.
+function strengthAuto(a, cur) {
+  var factors = [];
+  var upDay = a.changePct != null && a.changePct >= 0;
+  if (a.relVolume == null) {
+    factors.push({ pts: 0, label: "Volumen relativo", detail: "Sin dato de volumen en la foto: ni suma ni resta." });
+  } else if (a.relVolume >= 1.2 && upDay) {
+    factors.push({ pts: 2, label: "Volumen relativo " + fmtN(a.relVolume) + "×",
+      detail: "Por encima de 1,2× la media de 20 sesiones y subiendo: hay dinero detrás del movimiento." });
+  } else if (a.relVolume >= 1.2 && !upDay) {
+    factors.push({ pts: -2, label: "Volumen relativo " + fmtN(a.relVolume) + "×",
+      detail: "Volumen alto pero cerrando en rojo: ese volumen es vendedor, no fuerza compradora." });
+  } else if (a.relVolume < 0.8) {
+    factors.push({ pts: -2, label: "Volumen relativo " + fmtN(a.relVolume) + "×",
+      detail: "Por debajo de 0,8× la media de 20 sesiones: el movimiento llega sin gasolina." });
+  } else {
+    factors.push({ pts: 0, label: "Volumen relativo " + fmtN(a.relVolume) + "×",
+      detail: "Entre 0,8× y 1,2× la media de 20 sesiones: neutro, ni confirma ni desmiente." });
+  }
+  var range = (a.lastHigh != null && a.lastLow != null) ? a.lastHigh - a.lastLow : null;
+  if (range != null && range > 0) {
+    var closePos = (a.price - a.lastLow) / range;
+    var pctPos = Math.round(closePos * 100);
+    if (closePos >= 0.75) {
+      factors.push({ pts: 1, label: "Cierre en la parte alta del día",
+        detail: "Cierra al " + pctPos + " % del rango de la sesión: los compradores mandaron hasta el final." });
+    } else if (closePos < 0.4) {
+      factors.push({ pts: -1, label: "Cierre en la parte baja del día",
+        detail: "Cierra solo al " + pctPos + " % del rango de la sesión: hubo rechazo desde los máximos." });
+    } else {
+      factors.push({ pts: 0, label: "Cierre en mitad del rango",
+        detail: "Cierra al " + pctPos + " % del rango de la sesión: sin dominio claro de nadie." });
+    }
+  } else {
+    factors.push({ pts: 0, label: "Cierre dentro del rango", detail: "Sin rango diario medible en la foto." });
+  }
+  if (a.confirmedClose) {
+    factors.push({ pts: 1, label: "Resistencia rota y aguantada al cierre",
+      detail: (a.brokenLevel != null ? "Cierra sobre " + fmtN(a.brokenLevel, cur) + ", la antigua resistencia, y la aguanta" : "Cierra sobre la resistencia y la aguanta")
+        + (a.dippedBelow ? ", aunque la ha perdido intradía." : ".") });
+  } else if (a.nearResistance && a.resistance != null) {
+    factors.push({ pts: -1, label: "Contra resistencia sin romper",
+      detail: "La resistencia de " + fmtN(a.resistance, cur) + " está a menos del 2 % y aún no cierra sobre ella: techo justo encima." });
+  } else {
+    factors.push({ pts: 0, label: "Sin ruptura ni techo pegado",
+      detail: a.resistance != null ? "La resistencia de " + fmtN(a.resistance, cur) + " no está rota, pero tampoco pegada al precio." : "Sin resistencia cercana en la foto." });
+  }
+  if (a.traffic === "green") {
+    factors.push({ pts: 1, label: "Semáforo verde",
+      detail: "La estructura cumple el criterio «ahora sí» (" + fmtScore(a.score) + "/" + a.scoreMax + "): el contexto acompaña." });
+  } else if (a.traffic === "red") {
+    factors.push({ pts: -1, label: "Semáforo rojo",
+      detail: "La estructura no acompaña (" + fmtScore(a.score) + "/" + a.scoreMax + " en el criterio): llegar así es llegar flojo." });
+  } else {
+    factors.push({ pts: 0, label: "Semáforo ámbar",
+      detail: "Estructura a medias (" + fmtScore(a.score) + "/" + a.scoreMax + " en el criterio): ni suma ni resta." });
+  }
+  var total = factors.reduce(function (acc, f) { return acc + f.pts; }, 0);
+  var key = total >= 3 ? "strong" : total <= -3 ? "weak" : "normal";
+  return { key: key, total: total, factors: factors };
+}
+var STRENGTH_LABEL = { strong: "Fuerte", normal: "Normal", weak: "Flojo" };
 var TRAFFIC_LABEL = { green: "Verde: «ahora sí»", amber: "Ámbar: todavía no", red: "Rojo: no tocar" };
 var CHECK_MARK = { pass: "✓", partial: "½", fail: "✕", unknown: "?" };
+var chartGeom = null; // geometria del grafico visible, para deslizar sobre las velas
+var chartSel = -1;
 
 function chartSVG(sym, a) {
   var bars = barsOf(sym).slice(-state.range);
-  var W = 720, H = 300, padL = 8, padR = 74, padT = 14, padB = 26;
+  var W = 720, H = 392, padL = 10, padR = 98, padT = 16, padB = 32;
   var levels = [];
   if (a.resistance != null) levels.push({ v: a.resistance, c: "var(--red)", label: "Resistencia" });
   if (a.support != null) levels.push({ v: a.support, c: "var(--green)", label: "Soporte" });
@@ -718,6 +1001,10 @@ function chartSVG(sym, a) {
   var step = (W - padL - padR) / bars.length;
   var bw = Math.max(2, Math.min(9, step * 0.62));
   var out = ['<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico diario de ' + esc(sym) + '">'];
+  for (var gi = 0; gi <= 4; gi++) {
+    var gv = lo + (hi - lo) * gi / 4;
+    out.push('<line x1="' + padL + '" y1="' + y(gv).toFixed(1) + '" x2="' + (W - padR + 6) + '" y2="' + y(gv).toFixed(1) + '" stroke="var(--border)" stroke-width="1"/>');
+  }
   // SMA lines over full history, drawn for visible window
   var all = barsOf(sym);
   [20, 50].forEach(function (p, pi) {
@@ -736,14 +1023,98 @@ function chartSVG(sym, a) {
     var y1 = y(Math.max(b.open, b.close)), y2 = y(Math.min(b.open, b.close));
     out.push('<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1.4, y2 - y1).toFixed(1) + '" fill="' + col + '"/>');
   });
-  levels.forEach(function (l) {
-    out.push('<line x1="' + padL + '" y1="' + y(l.v).toFixed(1) + '" x2="' + (W - padR + 6) + '" y2="' + y(l.v).toFixed(1) + '" stroke="' + l.c + '" stroke-width="1.4" stroke-dasharray="6 4"/>');
-    out.push('<text x="' + (W - padR + 10) + '" y="' + (y(l.v) + 4).toFixed(1) + '" font-size="12" fill="' + l.c + '" font-family="IBM Plex Mono,monospace">' + fmtN(l.v) + "</text>");
+  var labelYs = levels.map(function (l) { return y(l.v); }).sort(function (x, z) { return x - z; });
+  for (var li = 1; li < labelYs.length; li++) {
+    if (labelYs[li] - labelYs[li - 1] < 20) labelYs[li] = labelYs[li - 1] + 20;
+  }
+  var labelYByLevel = {};
+  levels.slice().sort(function (x, z) { return y(x.v) - y(z.v); }).forEach(function (l, idx) {
+    labelYByLevel[l.label + "|" + l.v] = labelYs[idx];
   });
-  out.push('<text x="' + padL + '" y="' + (H - 8) + '" font-size="11" fill="var(--dim)">' + esc(bars[0].date) + "</text>");
-  out.push('<text x="' + (W - padR) + '" y="' + (H - 8) + '" font-size="11" fill="var(--dim)" text-anchor="end">' + esc(bars[bars.length - 1].date) + "</text>");
+  levels.forEach(function (l) {
+    var ly = labelYByLevel[l.label + "|" + l.v];
+    out.push('<line x1="' + padL + '" y1="' + y(l.v).toFixed(1) + '" x2="' + (W - padR + 6) + '" y2="' + y(l.v).toFixed(1) + '" stroke="' + l.c + '" stroke-width="1.6" stroke-dasharray="7 5"/>');
+    out.push('<text x="' + (W - padR + 11) + '" y="' + (ly + 5.5).toFixed(1) + '" font-size="16" font-weight="600" fill="' + l.c + '" font-family="IBM Plex Mono,monospace">' + fmtN(l.v) + "</text>");
+  });
+  out.push('<text x="' + padL + '" y="' + (H - 10) + '" font-size="14.5" font-weight="600" fill="var(--dim)">' + esc(bars[0].date) + "</text>");
+  out.push('<text x="' + (W - padR) + '" y="' + (H - 10) + '" font-size="14.5" font-weight="600" fill="var(--dim)" text-anchor="end">' + esc(bars[bars.length - 1].date) + "</text>");
+  out.push('<g class="crosshair" style="display:none"><line class="cross-line" x1="0" y1="' + padT + '" x2="0" y2="' + (H - padB) + '" stroke="var(--dim)" stroke-width="1.4" stroke-dasharray="4 4"/>'
+    + '<circle class="cross-dot" r="5.5" fill="var(--surface)" stroke="var(--accent2)" stroke-width="2.5"/></g>');
   out.push("</svg>");
+  chartGeom = { bars: bars, W: W, H: H, padL: padL, padT: padT, padB: padB,
+    step: step, lo: lo, hi: hi, cur: CUR[DATA[sym].currency] || DATA[sym].currency };
   return out.join("");
+}
+
+function fmtVol(v) {
+  if (v == null || !isFinite(v)) return "—";
+  function one(n) { return n.toLocaleString("es-ES", { maximumFractionDigits: 1 }); }
+  if (v >= 1e9) return one(v / 1e9) + " mil M";
+  if (v >= 1e6) return one(v / 1e6) + " M";
+  if (v >= 1e3) return one(v / 1e3) + " mil";
+  return String(Math.round(v));
+}
+function applyChartSelection(idx) {
+  if (!chartGeom || !chartGeom.bars.length) return;
+  idx = Math.max(0, Math.min(chartGeom.bars.length - 1, idx));
+  chartSel = idx;
+  var b = chartGeom.bars[idx];
+  var x = chartGeom.padL + chartGeom.step * (idx + 0.5);
+  var yClose = chartGeom.padT + (chartGeom.hi - b.close) / (chartGeom.hi - chartGeom.lo) *
+    (chartGeom.H - chartGeom.padT - chartGeom.padB);
+  var wrap = document.querySelector(".chart-wrap");
+  if (wrap) {
+    var g = wrap.querySelector(".crosshair");
+    var line = wrap.querySelector(".cross-line");
+    var dot = wrap.querySelector(".cross-dot");
+    if (g && line && dot) {
+      g.style.display = "";
+      line.setAttribute("x1", x.toFixed(1)); line.setAttribute("x2", x.toFixed(1));
+      dot.setAttribute("cx", x.toFixed(1)); dot.setAttribute("cy", yClose.toFixed(1));
+      dot.setAttribute("stroke", b.close >= b.open ? "var(--green)" : "var(--red)");
+    }
+  }
+  var readout = document.getElementById("chart-readout");
+  if (readout) {
+    var prev = idx > 0 ? chartGeom.bars[idx - 1].close : null;
+    var chg = prev ? (b.close / prev - 1) * 100 : null;
+    readout.innerHTML = "<strong>" + fmtDateEs(b.date) + "</strong> · Cierre <b>" +
+      fmtN(b.close, chartGeom.cur) + "</b>" +
+      (chg != null ? ' <span class="' + (chg >= 0 ? "up" : "down") + '">' +
+        (chg >= 0 ? "+" : "") + fmtN(chg) + " %</span>" : "") +
+      "<br>Ap. " + fmtN(b.open) + " · Máx. " + fmtN(b.high) + " · Mín. " + fmtN(b.low) +
+      " · Vol. " + fmtVol(b.volume) +
+      ' <span class="chart-hint">desliza el dedo sobre las velas</span>';
+  }
+}
+function refreshChartSelection() {
+  if (!chartGeom) return;
+  applyChartSelection(chartSel < 0 ? chartGeom.bars.length - 1 : chartSel);
+}
+function bindChartInteraction(wrap) {
+  if (!wrap || wrap.getAttribute("data-bound")) return;
+  wrap.setAttribute("data-bound", "1");
+  function fromEvent(e) {
+    var svg = wrap.querySelector("svg");
+    if (!svg || !chartGeom) return;
+    var r = svg.getBoundingClientRect();
+    if (!r.width) return;
+    var x = (e.clientX - r.left) / r.width * chartGeom.W;
+    applyChartSelection(Math.floor((x - chartGeom.padL) / chartGeom.step));
+  }
+  wrap.addEventListener("pointerdown", function (e) {
+    fromEvent(e);
+    if (wrap.setPointerCapture && e.pointerId != null) {
+      try { wrap.setPointerCapture(e.pointerId); } catch (err) { /* sin captura */ }
+    }
+  });
+  wrap.addEventListener("pointermove", function (e) {
+    if (e.pointerType === "mouse" || e.buttons > 0) fromEvent(e);
+  });
+  wrap.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { e.preventDefault(); applyChartSelection(chartSel - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); applyChartSelection(chartSel + 1); }
+  });
 }
 
 function renderReading() {
@@ -751,6 +1122,7 @@ function renderReading() {
   var a = analyze(barsOf(sym), state.overrides[sym]);
   var el = document.getElementById("reading");
   if (!a) { el.innerHTML = '<div class="card"><p>Sin histórico suficiente para leer ' + esc(sym) + ".</p></div>"; return; }
+  chartSel = -1;
   var plan = planFor(sym, a);
   var entry = plan.entry;
   var initialR = entry != null && plan.initialStop != null && entry > plan.initialStop
@@ -758,26 +1130,37 @@ function renderReading() {
   var hi52R = initialR != null && d.week52High != null && d.week52High > entry
     ? (d.week52High - entry) / initialR : null;
   var chg = a.changePct;
-  var html = '<article class="card" aria-label="Lectura de ' + esc(sym) + '">';
-  html += '<div class="head-row"><div><div class="ticker">' + esc(sym) + '</div><div class="name">' + esc(d.name) + " · cierre " + esc(a.lastDate) + '</div></div>';
-  html += '<div><div class="price">' + fmtN(a.price, cur) + '</div><div class="change ' + (chg >= 0 ? "up" : "down") + '">' + (chg >= 0 ? "+" : "") + fmtN(chg) + " % en la sesión</div></div></div>";
-  html += '<div class="verdict"><div class="lights" aria-hidden="true">'
+  var html = '<article aria-label="Lectura de ' + esc(sym) + '">';
+  html += '<div class="hero"><div class="hero-top"><div><div class="ticker">' + esc(sym) + '</div>'
+    + '<div class="name">' + esc(d.name) + " · cierre " + esc(a.lastDate) + '</div></div>'
+    + '<div class="score-box"><div class="score-num">' + fmtScore(a.score) + '<span style="font-size:19px;opacity:.65">/' + a.scoreMax + '</span></div>'
+    + '<div class="score-lab">criterio «ahora sí»</div></div></div>';
+  html += '<div class="hero-main"><div class="lights" aria-hidden="true">'
     + '<span class="light r' + (a.traffic === "red" ? " on" : "") + '"></span>'
     + '<span class="light a' + (a.traffic === "amber" ? " on" : "") + '"></span>'
     + '<span class="light g' + (a.traffic === "green" ? " on" : "") + '"></span></div>'
-    + '<div><div class="state">' + esc(a.state) + '</div><div class="score">' + TRAFFIC_LABEL[a.traffic] + " · " + fmtScore(a.score) + "/" + a.scoreMax + " del criterio «ahora sí»</div></div></div>";
+    + '<div class="hero-state"><div class="state">' + esc(a.state) + '</div>'
+    + '<div class="traffic ' + a.traffic + '">' + TRAFFIC_LABEL[a.traffic] + '</div></div></div>';
+  html += '<div class="hero-price"><span class="price">' + fmtN(a.price, cur) + '</span>'
+    + '<span class="change ' + (chg >= 0 ? "up" : "down") + '">' + (chg >= 0 ? "+" : "") + fmtN(chg) + " % en la sesión</span></div>";
+  html += '<div class="hero-foot">'
+    + '<span>Invalidación ' + fmtN(a.invalidation, cur) + '</span>'
+    + '<span>Distancia ' + (a.distancePct != null ? fmtN(a.distancePct) + " %" : "—") + '</span>'
+    + '<span>Volumen ' + (a.relVolume != null ? fmtN(a.relVolume) + "×" : "—") + '</span></div></div>';
   html += '<p class="state-detail">' + esc(a.stateDetail) + "</p>";
-  html += '<div class="chart-wrap">' + chartSVG(sym, a) + "</div>";
-  html += '<div class="range-row" role="group" aria-label="Sesiones del gráfico">'
+  html += '<div class="chart-card"><div class="range-row" role="group" aria-label="Sesiones del gráfico">'
     + [30, 60, 120].map(function (r) {
         return '<button type="button" data-range="' + r + '" aria-pressed="' + (state.range === r) + '">' + r + " sesiones</button>";
       }).join("") + "</div>";
+  html += '<div class="chart-readout" id="chart-readout" aria-live="off"></div>';
+  html += '<div class="chart-wrap" tabindex="0" role="img" aria-label="Gráfico de velas de ' + esc(sym) +
+    '. Desliza el dedo o usa las flechas para consultar cada sesión.">' + chartSVG(sym, a) + "</div>";
   html += '<div class="legend"><span><span class="sw" style="border-color:var(--green)"></span>Soporte / invalidación</span>'
     + '<span><span class="sw" style="border-color:var(--red)"></span>Resistencia</span>'
     + '<span><span class="sw" style="border-color:#c98a2d"></span>Media 20</span>'
     + '<span><span class="sw" style="border-color:#7a6fd0"></span>Media 50</span>'
     + '<span><span class="sw" style="border-color:var(--amber)"></span>Parcial 2R inicial</span>'
-    + '<span><span class="sw" style="border-color:var(--dim)"></span>Referencia 3R inicial</span></div>';
+    + '<span><span class="sw" style="border-color:var(--dim)"></span>Referencia 3R inicial</span></div></div>';
   html += '<div class="grid">'
     + stat("Soporte", fmtN(a.support, cur), a.supportTouches ? a.supportTouches + " toques en 60 sesiones" : "nivel manual")
     + stat("Resistencia", fmtN(a.resistance, cur), a.resistanceTouches ? a.resistanceTouches + " toques en 60 sesiones" : "nivel manual")
@@ -786,7 +1169,7 @@ function renderReading() {
     + stat("Media 20 / 50", fmtN(a.sma20) + " / " + fmtN(a.sma50), cur)
     + stat("Máximo 52 sem.", fmtN(d.week52High, cur), hi52R != null ? fmtN(hi52R) + "R inicial desde tu entrada" : "", "hi52-sub")
     + "</div>";
-  html += '<h3 class="sec">El criterio «ahora sí», punto a punto</h3><ul class="checks">'
+  html += '<details class="fold"><summary>El criterio «ahora sí», punto a punto</summary><div class="fold-body"><ul class="checks">'
     + a.checks.map(function (c) {
         return '<li><span class="mark ' + c.status + '">' + CHECK_MARK[c.status] + '</span><div><div class="lab">' + esc(c.label) + '</div><div class="det">' + esc(c.detail) + "</div></div></li>";
       }).join("") + "</ul>";
@@ -794,12 +1177,20 @@ function renderReading() {
     html += '<h3 class="sec">Qué le falta para el verde</h3><ul class="missing">'
       + a.missing.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul>";
   } else {
-    html += '<h3 class="sec">Qué le falta para el verde</h3><p class="state-detail">Nada: cumple el criterio completo. Verde no significa que vaya a subir; significa que confirmación, precio y riesgo están alineados.</p>';
+    html += '<h3 class="sec">Qué le falta para el verde</h3><p>Nada: cumple el criterio completo. Verde no significa que vaya a subir; significa que confirmación, precio y riesgo están alineados.</p>';
   }
-  // Plan de salida híbrido: 1R fijo desde la entrada; stop actual móvil por bases.
-  html += '<h3 class="sec">Plan de salida híbrido</h3>';
-  html += '<p class="state-detail">Fija tu entrada y tu stop inicial: con ellos se calcula <strong>1R</strong>, y ese 1R ya no cambia. El stop actual sí puede subir con bases nuevas, pero no arrastra el parcial de 2R ni la referencia de 3R.</p>';
+  html += "</div></details>";
+  // Plan de salida híbrido: precios del plan bien visibles; 1R fijo desde la entrada.
+  html += '<section class="exit-panel" aria-label="Plan de salida híbrido"><h3>Plan de salida híbrido</h3>';
+  html += '<p class="exit-intro">Estos son los <strong>precios de salida de tu plan</strong>, fijados con tu entrada y tu stop inicial. '
+    + '<strong>1R queda fijo</strong>: aunque el stop actual suba con bases nuevas, el parcial de 2R y la referencia de 3R no se encogen.'
+    + (plan.fromPortfolio ? ' Entrada y tamaño vienen precargados de tu cartera local; revisa que el stop inicial sea el que fijaste al entrar.'
+        : ' El tamaño de la posición se precargará solo cuando importes tu cartera en la pestaña Cartera; hasta entonces, escríbelo a mano.')
+    + ' Y la <strong>fuerza al llegar a 2R no se elige: se calcula</strong> con el volumen y el cierre de la foto del día, con la matemática desglosada abajo.'
+    + '</p>';
+  html += '<div id="exit-summary"></div>';
   html += '<div class="exit-grid">'
+
     + '<div class="field"><label for="entry">Tu precio de entrada (' + cur + ')</label>'
     + '<input id="entry" inputmode="decimal" value="' + (entry != null ? entry.toFixed(2) : "") + '" /></div>'
     + '<div class="field"><label for="initial-stop">Tu stop inicial (' + cur + ')</label>'
@@ -808,17 +1199,18 @@ function renderReading() {
     + '<input id="position-eur" inputmode="decimal" placeholder="Importe en €" value="' + (plan.positionEur != null ? plan.positionEur : "") + '" /></div>'
     + '<div class="field"><label for="risk-eur">Riesgo inicial que aceptas (€)</label>'
     + '<input id="risk-eur" inputmode="decimal" value="' + (plan.riskEur != null ? plan.riskEur : "") + '" /></div>'
-    + '<div class="field wide"><label for="strength">¿Cómo llega a 2R el movimiento?</label>'
+    + '<div class="field wide"><label for="strength">Fuerza al llegar a 2R (automática por volumen; cámbiala solo si quieres)</label>'
     + '<select id="strength">'
-    + '<option value="strong"' + (plan.strength === "strong" ? " selected" : "") + ">Fuerte: cierre sobre la resistencia y volumen coherente → vender un tercio</option>"
-    + '<option value="normal"' + (plan.strength === "normal" ? " selected" : "") + ">Normal: sin nada especial → vender la mitad</option>"
-    + '<option value="weak"' + (plan.strength === "weak" ? " selected" : "") + ">Flojo: rechazo en resistencia o volumen cayendo → vender dos tercios</option>"
+    + '<option value="auto"' + (plan.strength === "auto" ? " selected" : "") + ">Automática: la que salga de la matemática de la foto del día</option>"
+    + '<option value="strong"' + (plan.strength === "strong" ? " selected" : "") + ">Forzar fuerte → vender un tercio</option>"
+    + '<option value="normal"' + (plan.strength === "normal" ? " selected" : "") + ">Forzar normal → vender la mitad</option>"
+    + '<option value="weak"' + (plan.strength === "weak" ? " selected" : "") + ">Forzar flojo → vender dos tercios</option>"
     + "</select></div></div>";
   html += '<div class="calc-out" id="exit-out"></div>';
-  html += '<p class="foot-note">Regla del parcial: el porcentaje se decide con esta tabla antes de llegar a 2R, no en caliente. En posiciones de 1.000 € o menos no se vende menos del 50 % en el parcial, porque las comisiones se comerían un parcial pequeño. Tras el parcial, el resto no tiene objetivo fijo: corre mientras no cierre bajo la base vigente, sin promediar a la baja ni aguantar hasta recuperar.</p>';
+  html += '<p class="decision-note">La fuerza se recalcula con cada foto diaria de las 22:30 y queda fijada con los datos del día en que el precio llegue a 2R, no con los de hoy si aún falta recorrido. Tras el parcial, el resto no tiene objetivo fijo: corre mientras no cierre bajo la base vigente. Son los precios de tu plan, no una orden: la decisión de vender es tuya.</p></section>';
   // Calibración
   var ov = state.overrides[sym];
-  html += '<details><summary>Calibración manual</summary>'
+  html += '<details class="fold"><summary>Calibración manual</summary><div class="fold-body">'
     + '<p class="foot-note">Si tu lectura de los niveles difiere de la automática, fíjalos aquí y el veredicto se recalcula con los tuyos. El catalizador binario (resultados, evento regulatorio) no se ve en el gráfico: márcalo tú.</p>'
     + '<div class="exit-grid">'
     + field("ov-support", "Soporte (" + cur + ")", ov.support)
@@ -829,7 +1221,7 @@ function renderReading() {
     + '<option value="ok"' + (ov.catalystOk === true ? " selected" : "") + ">No hay: vía libre</option>"
     + '<option value="bad"' + (ov.catalystOk === false ? " selected" : "") + ">Sí hay: cuidado</option></select></div>"
     + '</div><div class="copy-row"><button class="btn-ghost" id="ov-apply" type="button">Aplicar calibración</button>'
-    + '<button class="btn-ghost" id="ov-reset" type="button">Volver a automático</button></div></details>';
+    + '<button class="btn-ghost" id="ov-reset" type="button">Volver a automático</button></div></div></details>';
   html += "</article>";
   el.innerHTML = html;
 
@@ -849,16 +1241,20 @@ function renderReading() {
     var initialStop = num("initial-stop");
     var positionEur = num("position-eur");
     var riskEur = num("risk-eur");
-    var strength = document.getElementById("strength").value;
+    var strengthMode = document.getElementById("strength").value;
+    var autoStrength = strengthAuto(a, cur);
+    var strength = strengthMode === "auto" ? autoStrength.key : strengthMode;
     plan.entry = e;
     plan.initialStop = initialStop;
     plan.positionEur = positionEur;
     plan.riskEur = riskEur;
-    plan.strength = strength;
+    plan.strength = strengthMode;
     var chartWrap = el.querySelector(".chart-wrap");
-    if (chartWrap) chartWrap.innerHTML = chartSVG(sym, a);
+    if (chartWrap) { chartWrap.innerHTML = chartSVG(sym, a); refreshChartSelection(); }
     var out = document.getElementById("exit-out");
     if (e == null || initialStop == null || e <= initialStop) {
+      var sumEl0 = document.getElementById("exit-summary");
+      if (sumEl0) sumEl0.innerHTML = "";
       out.textContent = "Pon tu entrada y un stop inicial por debajo de ella para fijar 1R y calcular el parcial, el stop vigente y el tamaño.";
       var hiSubInvalid = document.getElementById("hi52-sub");
       if (hiSubInvalid) hiSubInvalid.textContent = "";
@@ -867,14 +1263,94 @@ function renderReading() {
     var r = e - initialStop;
     var target2 = e + 2 * r;
     var target3 = e + 3 * r;
+    var recalculatedStop = a.invalidation;
+    var effectiveStop = recalculatedStop == null ? initialStop : Math.max(initialStop, recalculatedStop);
+    var partialByStrength = {
+      strong: { pct: 1 / 3, label: "un tercio", why: "llega fuerte" },
+      normal: { pct: 1 / 2, label: "la mitad", why: "llega normal" },
+      weak: { pct: 2 / 3, label: "dos tercios", why: "llega flojo" }
+    };
+    var smallPosition = positionEur != null && positionEur <= 1000;
+    function pctFor(key) {
+      var base = partialByStrength[key].pct;
+      return smallPosition ? Math.max(base, 0.5) : base;
+    }
+    var basePartial = partialByStrength[strength] || partialByStrength.normal;
+    var partialPct = pctFor(strength in partialByStrength ? strength : "normal");
+    var partialLabel = partialPct === 1 / 3 ? "un tercio (33 %)"
+      : partialPct === 1 / 2 ? "la mitad (50 %)" : "dos tercios (67 %)";
+    function partialAmounts(pct) {
+      if (positionEur == null) return null;
+      return {
+        proceeds: positionEur * pct * target2 / e,
+        profit: positionEur * pct * (target2 - e) / e
+      };
+    }
+    var amounts = partialAmounts(partialPct);
+    var toTarget = (target2 / a.price - 1) * 100;
+    var arrived = toTarget <= 0.05;
+    var forceText = strengthMode === "auto"
+      ? ' Fuerza <strong>' + STRENGTH_LABEL[strength].toLowerCase() + '</strong> calculada con la foto de hoy (' + (autoStrength.total > 0 ? "+" : "") + autoStrength.total + ' puntos, desglose abajo)'
+        + (arrived ? '.' : ': si llegara hoy así. Se fijará con los datos del día en que llegue a 2R.')
+      : ' Fuerza <strong>' + STRENGTH_LABEL[strength].toLowerCase() + '</strong> forzada por ti; la automática de hoy daría <strong>' + STRENGTH_LABEL[autoStrength.key].toLowerCase() + '</strong> (' + (autoStrength.total > 0 ? "+" : "") + autoStrength.total + ' puntos).';
+    var stopMargin = (a.price / effectiveStop - 1) * 100;
+    var toRef3 = (target3 / a.price - 1) * 100;
+    var summary = '<div class="exit-cards">'
+      + '<div class="exit-card primary"><div class="k">PARCIAL · 2R INICIAL FIJO</div>'
+      + '<div class="big">' + fmtN(target2, cur) + '</div>'
+      + '<span class="pct">Sacar ' + partialLabel + '</span>'
+      + '<div class="sub">'
+      + (toTarget > 0.05 ? 'Desde el cierre actual falta un +' + fmtN(toTarget) + ' % para llegar.'
+          : toTarget < -0.05 ? 'El cierre actual ya está un ' + fmtN(-toTarget) + ' % por encima del parcial.'
+          : 'El cierre actual está en el precio del parcial.')
+      + (amounts ? ' Con tu posición de ' + fmtN(positionEur, "€") + ' serían unos <strong>' + fmtN(amounts.proceeds, "€")
+          + '</strong> de venta y unos <strong>' + fmtN(amounts.profit, "€") + '</strong> de beneficio asegurado, antes de comisiones y cambio de divisa.'
+          : ' Añade el tamaño de tu posición y verás aquí el importe estimado a sacar.')
+      + (partialPct > basePartial.pct ? ' Por fuerza tocaría ' + basePartial.label + ', pero manda el suelo del 50 % en posiciones de 1.000 € o menos.' : '')
+      + forceText
+      + '</div></div>'
+      + '<div class="exit-card"><div class="k">SALIDA DEL RESTO · STOP ACTUAL</div>'
+      + '<div class="big">' + fmtN(effectiveStop, cur) + '</div>'
+      + '<div class="sub">Si cierra por debajo, fuera el ' + Math.round((1 - partialPct) * 100) + ' % restante. '
+      + (stopMargin > 0 ? 'El cierre queda un ' + fmtN(stopMargin) + ' % por encima; el stop sube con cada base nueva y nunca baja.'
+          : 'El cierre ya está bajo el stop vigente: según el método, toca salir.')
+      + '</div></div>'
+      + '<div class="exit-card"><div class="k">REFERENCIA · 3R INICIAL</div>'
+      + '<div class="big">' + fmtN(target3, cur) + '</div>'
+      + '<div class="sub">Solo referencia de recorrido'
+      + (toRef3 > 0.05 ? ' (falta un +' + fmtN(toRef3) + ' % desde el cierre)' : '')
+      + ', no un techo obligatorio: el resto corre con el stop.</div></div>'
+      + '</div>'
+      + '<div class="strength-table" aria-label="Porcentaje a sacar según la fuerza al llegar a 2R">'
+      + [["strong", "Fuerte"], ["normal", "Normal"], ["weak", "Flojo"]].map(function (pair) {
+          var pct = pctFor(pair[0]);
+          var amt = partialAmounts(pct);
+          return '<div class="strength-cell' + (strength === pair[0] ? " on" : "") + '">'
+            + '<div class="lab">' + pair[1] + ' al llegar' + (autoStrength.key === pair[0] ? " · automática hoy" : "") + '</div>'
+            + '<div class="val">' + Math.round(pct * 100) + ' %</div>'
+            + '<div class="amt">' + (amt ? "≈ " + fmtN(amt.proceeds, "€") + " de venta" : "del total") + '</div></div>';
+        }).join("")
+      + '</div>'
+      + '<div class="strength-math"><h4>La matemática de la fuerza' + (arrived ? "" : " · si llegara hoy así") + '</h4>'
+      + '<p class="math-intro">El volumen manda y pesa el doble. Con +3 o más, llega fuerte y se saca un tercio; con −3 o menos, flojo y se sacan dos tercios; en medio, normal y la mitad'
+      + (smallPosition ? ' (en tu posición manda además el suelo del 50 %)' : '') + '. Se recalcula con cada foto diaria.</p>'
+      + autoStrength.factors.map(function (f) {
+          return '<div class="factor"><span class="pts' + (f.pts > 0 ? " plus" : f.pts < 0 ? " minus" : "") + '">'
+            + (f.pts > 0 ? "+" + f.pts : f.pts) + '</span><div><div class="f-lab">' + esc(f.label) + '</div>'
+            + '<div class="f-det">' + esc(f.detail) + '</div></div></div>';
+        }).join("")
+      + '<div class="math-total"><span>Total de hoy: <span class="mono">' + (autoStrength.total > 0 ? "+" : "") + autoStrength.total + ' puntos</span></span>'
+      + '<span>→ ' + STRENGTH_LABEL[autoStrength.key] + ' · sacar ' + (pctFor(autoStrength.key) === 1 / 3 ? "33 %" : pctFor(autoStrength.key) === 1 / 2 ? "50 %" : "67 %") + '</span></div>'
+      + (strengthMode !== "auto" ? '<p class="math-intro">Has forzado «' + STRENGTH_LABEL[strength].toLowerCase() + '»: el parcial usa tu elección, no la automática. Vuelve a «Automática» en el selector para que mande la matemática.</p>' : '')
+      + '</div>';
+    var sumEl = document.getElementById("exit-summary");
+    if (sumEl) sumEl.innerHTML = summary;
     var lines = [];
     lines.push("<strong>1R inicial fijo:</strong> " + fmtN(r, cur) + " por acción (" + fmtN(r / e * 100) + " % de tu entrada), desde " + fmtN(e, cur) + " hasta tu stop inicial de " + fmtN(initialStop, cur) + ".");
     lines.push("<strong>Parcial en 2R inicial:</strong> " + fmtN(target2, cur) + " (+" + fmtN(2 * r / e * 100) + " %). <strong>Referencia 3R inicial:</strong> " + fmtN(target3, cur) + " (+" + fmtN(3 * r / e * 100) + " %); no es un techo obligatorio para el resto.");
     if (positionEur != null) {
       lines.push("Con una posición de " + fmtN(positionEur, "€") + ", tu riesgo inicial era de unos <strong>" + fmtN(positionEur * r / e, "€") + "</strong> antes de comisiones y cambio de divisa.");
     }
-    var recalculatedStop = a.invalidation;
-    var effectiveStop = recalculatedStop == null ? initialStop : Math.max(initialStop, recalculatedStop);
     var stopLine;
     if (recalculatedStop == null) {
       stopLine = "La foto no da una base actual recalculable; el stop vigente se queda en tu stop inicial, <strong>" + fmtN(effectiveStop, cur) + "</strong>.";
@@ -899,21 +1375,15 @@ function renderReading() {
       stopLine += " El cierre actual está bajo el stop vigente: según el método, toca salir.";
     }
     lines.push(stopLine);
-    var partialByStrength = {
-      strong: { pct: 1 / 3, label: "un tercio (33 %)", why: "llega fuerte" },
-      normal: { pct: 1 / 2, label: "la mitad (50 %)", why: "llega normal" },
-      weak: { pct: 2 / 3, label: "dos tercios (67 %)", why: "llega flojo" }
-    };
-    var basePartial = partialByStrength[strength] || partialByStrength.normal;
-    var smallPosition = positionEur != null && positionEur <= 1000;
-    var partialPct = smallPosition ? Math.max(basePartial.pct, 0.5) : basePartial.pct;
-    var partialLabel = partialPct === 1 / 3 ? "un tercio (33 %)"
-      : partialPct === 1 / 2 ? "la mitad (50 %)" : "dos tercios (67 %)";
     var partialLine;
+    var forceWhy = strengthMode === "auto"
+      ? "la matemática de la foto de hoy lo clasifica <strong>" + STRENGTH_LABEL[strength].toLowerCase() + "</strong> (" + (autoStrength.total > 0 ? "+" : "") + autoStrength.total + " puntos, con el volumen relativo en " + (a.relVolume != null ? fmtN(a.relVolume) + "×" : "sin dato") + ")"
+        + (arrived ? "" : "; si llegara hoy así, porque la clasificación definitiva se fija el día que toque 2R")
+      : "has forzado la fuerza <strong>" + STRENGTH_LABEL[strength].toLowerCase() + "</strong> (la automática de hoy daría " + STRENGTH_LABEL[autoStrength.key].toLowerCase() + ")";
     if (partialPct > basePartial.pct) {
-      partialLine = "<strong>Parcial al llegar a " + fmtN(target2, cur) + ":</strong> por fuerza tocaría vender " + basePartial.label + ", pero tu posición es pequeña y manda el suelo del 50 %: vende <strong>" + partialLabel + "</strong>.";
+      partialLine = "<strong>Parcial al llegar a " + fmtN(target2, cur) + ":</strong> por fuerza tocaría vender " + basePartial.label + ", pero tu posición es pequeña y manda el suelo del 50 %: el plan marca sacar <strong>" + partialLabel + "</strong>. La fuerza: " + forceWhy + ".";
     } else {
-      partialLine = "<strong>Parcial al llegar a " + fmtN(target2, cur) + ":</strong> vende <strong>" + partialLabel + "</strong>, porque el movimiento " + basePartial.why + ".";
+      partialLine = "<strong>Parcial al llegar a " + fmtN(target2, cur) + ":</strong> el plan marca sacar <strong>" + partialLabel + "</strong>, porque " + forceWhy + ".";
       if (positionEur == null) partialLine += " Si tu posición es de 1.000 € o menos, no bajes del 50 %.";
     }
     if (positionEur != null) {
@@ -951,6 +1421,8 @@ function renderReading() {
   });
   document.getElementById("strength").addEventListener("change", updateExit);
   updateExit();
+  bindChartInteraction(el.querySelector(".chart-wrap"));
+  refreshChartSelection();
   el.querySelectorAll("[data-range]").forEach(function (b) {
     b.addEventListener("click", function () { state.range = parseInt(b.getAttribute("data-range"), 10); renderReading(); });
   });
@@ -987,16 +1459,21 @@ function renderWatch() {
   document.getElementById("watchlist").innerHTML = rows.map(function (r) {
     var cur = CUR[DATA[r.sym].currency] || DATA[r.sym].currency;
     var col = r.a.traffic === "green" ? "var(--green)" : r.a.traffic === "red" ? "var(--red)" : "var(--amber)";
+    var chg = r.a.changePct;
     return '<li tabindex="0" role="button" data-sym="' + r.sym + '" aria-label="Ver lectura de ' + r.sym + '">'
-      + '<span class="w-dot" style="background:' + col + '"></span>'
-      + '<div class="w-main"><div class="w-sym">' + r.sym + '</div><div class="w-state">' + esc(r.a.state) + "</div></div>"
-      + '<div class="w-right"><div class="w-price">' + fmtN(r.a.price, cur) + '</div><div class="w-score">' + fmtScore(r.a.score) + "/6 · dist. " + (r.a.distancePct != null ? fmtN(r.a.distancePct) + " %" : "—") + "</div></div></li>";
+      + '<span class="co-wrap">' + badgeHTML(r.sym)
+      + '<span class="w-dot ' + r.a.traffic + '" aria-hidden="true"></span></span>'
+      + '<div class="w-main"><div class="w-sym">' + r.sym + '</div><div class="w-state">' + esc(r.a.state)
+      + " · dist. " + (r.a.distancePct != null ? fmtN(r.a.distancePct) + " %" : "—") + "</div></div>"
+      + '<div class="w-right"><div class="w-price">' + fmtN(r.a.price, cur) + '</div>'
+      + '<div class="w-change ' + (chg >= 0 ? "up" : "down") + '">' + (chg >= 0 ? "+" : "") + fmtN(chg) + " %</div></div>"
+      + '<span class="w-score" aria-label="Puntuación ' + fmtScore(r.a.score) + ' de 6">' + fmtScore(r.a.score) + "/6</span></li>";
   }).join("");
   document.querySelectorAll("#watchlist li").forEach(function (li) {
     function go() {
       state.symbol = li.getAttribute("data-sym");
       renderReading();
-      document.getElementById("lectura").scrollIntoView({ behavior: "smooth" });
+      showScreen("lectura", true);
     }
     li.addEventListener("click", go);
     li.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
@@ -1026,7 +1503,19 @@ var deleteArmed = false;
 
 function defaultPortfolio() {
   return { version: 1, positions: [], dcaEnabled: true, dcaLastApplied: {},
-    dcaLog: [], fxUsdPerEur: null, updatedAt: null };
+    dcaLog: [], fxUsdPerEur: null, updatedAt: null, history: [] };
+}
+function sanitizeHistory(list) {
+  if (!Array.isArray(list)) return [];
+  var byDate = {};
+  list.forEach(function (p) {
+    if (!p || typeof p !== "object") return;
+    var date = String(p.date || "");
+    var value = cleanNum(p.value);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || value == null) return;
+    byDate[date] = { date: date, value: value, invested: cleanNum(p.invested) };
+  });
+  return Object.keys(byDate).sort().map(function (d) { return byDate[d]; }).slice(-400);
 }
 function cleanNum(v) {
   var n = typeof v === "number" ? v : parseFloat(v);
@@ -1107,6 +1596,7 @@ function loadPortfolio() {
     base.dcaLog = Array.isArray(parsed.dcaLog) ? parsed.dcaLog.slice(0, 30) : [];
     base.fxUsdPerEur = cleanNum(parsed.fxUsdPerEur);
     base.updatedAt = parsed.updatedAt || null;
+    base.history = sanitizeHistory(parsed.history);
     return base;
   } catch (e) {
     portfolioStorageOk = false;
@@ -1436,6 +1926,113 @@ function pfStat(k, v, s) {
   return '<div class="stat"><div class="k">' + esc(k) + '</div><div class="v">' + v +
     '</div><div class="s">' + esc(s || "") + "</div></div>";
 }
+var evoRange = "1M";
+// Un punto por foto diaria, registrado al abrir con la cartera importada.
+// No se reconstruye el pasado: el historico nace el dia de la importacion.
+function recordPortfolioSnapshot(totalValue, valuedInvested, valuedCount) {
+  if (!portfolio.positions.length || !valuedCount || !(totalValue > 0)) return;
+  var snap = snapshotDate();
+  if (!snap) return;
+  if (!Array.isArray(portfolio.history)) portfolio.history = [];
+  var hist = portfolio.history;
+  if (hist.length && snap < hist[hist.length - 1].date) return; // foto mas vieja que el ultimo punto
+  var entry = { date: snap, value: Math.round(totalValue * 100) / 100,
+    invested: Math.round(valuedInvested * 100) / 100 };
+  var last = hist[hist.length - 1];
+  if (last && last.date === snap) {
+    if (last.value === entry.value && last.invested === entry.invested) return;
+    hist[hist.length - 1] = entry;
+  } else {
+    hist.push(entry);
+  }
+  if (hist.length > 400) portfolio.history = hist.slice(-400);
+  savePortfolio();
+}
+function evolutionHTML() {
+  var hist = Array.isArray(portfolio.history) ? portfolio.history : [];
+  var ranges = [["1S", "Semana", 7], ["1M", "Mes", 30], ["1A", "Año", 365]];
+  var days = 30;
+  ranges.forEach(function (r) { if (r[0] === evoRange) days = r[2]; });
+  var html = '<div class="alloc-card evo-card"><h3>Evolución</h3>'
+    + '<div class="range-row" role="group" aria-label="Periodo de evolución">'
+    + ranges.map(function (r) {
+        return '<button type="button" data-evo-range="' + r[0] + '" aria-pressed="' +
+          (evoRange === r[0]) + '">' + r[1] + "</button>";
+      }).join("") + "</div>";
+  if (hist.length < 2) {
+    html += '<p class="foot-note" style="margin-top:2px">'
+      + (hist.length === 1
+          ? "Primer punto registrado con la foto del " + fmtDateEs(hist[0].date) + ": <strong>" +
+            fmtN(hist[0].value, "€") + "</strong>. Con cada foto diaria nueva se añade un punto y el gráfico se irá dibujando solo."
+          : "Todavía no hay puntos registrados: el registro empieza en cuanto la cartera se pueda valorar con una foto diaria.")
+      + " No se reconstruye el pasado, porque tus posiciones de hoy no eran las de siempre: el histórico nace el día que importas la cartera y crece desde ahí.</p></div>";
+    return html;
+  }
+  var lastDate = hist[hist.length - 1].date;
+  var cutoff = addDaysIso(lastDate, -(days - 1));
+  var pts = hist.filter(function (p) { return p.date >= cutoff; });
+  if (pts.length < 2) {
+    html += '<p class="foot-note" style="margin-top:2px">En este periodo aún solo hay ' +
+      (pts.length === 1 ? "un punto" : "ningún punto") +
+      " (el registro va del " + fmtDateEs(hist[0].date) + " al " + fmtDateEs(lastDate) +
+      "). Prueba un periodo mayor o espera a que se acumulen fotos diarias.</p></div>";
+    return html;
+  }
+  var W = 720, H = 248, padL = 12, padR = 96, padT = 16, padB = 32;
+  var lo = Infinity, hi = -Infinity;
+  pts.forEach(function (p) {
+    lo = Math.min(lo, p.value, p.invested != null ? p.invested : p.value);
+    hi = Math.max(hi, p.value, p.invested != null ? p.invested : p.value);
+  });
+  var span = (hi - lo) || Math.max(1, hi * 0.02);
+  lo -= span * 0.12; hi += span * 0.12;
+  function x(i) { return padL + (W - padL - padR) * (pts.length === 1 ? 0.5 : i / (pts.length - 1)); }
+  function y(v) { return padT + (hi - v) / (hi - lo) * (H - padT - padB); }
+  var line = pts.map(function (p, i) { return x(i).toFixed(1) + "," + y(p.value).toFixed(1); }).join(" ");
+  var area = "M" + x(0).toFixed(1) + "," + y(pts[0].value).toFixed(1) + " " +
+    pts.map(function (p, i) { return "L" + x(i).toFixed(1) + "," + y(p.value).toFixed(1); }).join(" ") +
+    " L" + x(pts.length - 1).toFixed(1) + "," + (H - padB) + " L" + x(0).toFixed(1) + "," + (H - padB) + " Z";
+  var investedPts = pts.filter(function (p) { return p.invested != null; });
+  html += '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Evolución del valor de la cartera" style="width:100%;height:auto;display:block">';
+  [hi - (hi - lo) * 0.12 / 1.24, lo + (hi - lo) * 0.12 / 1.24].forEach(function (gv) {
+    html += '<line x1="' + padL + '" y1="' + y(gv).toFixed(1) + '" x2="' + (W - padR + 6) +
+      '" y2="' + y(gv).toFixed(1) + '" stroke="var(--border)" stroke-width="1"/>'
+      + '<text x="' + (W - padR + 11) + '" y="' + (y(gv) + 5.5).toFixed(1) +
+      '" font-size="15" font-weight="600" fill="var(--dim)" font-family="IBM Plex Mono,monospace">' +
+      fmtN(gv) + "</text>";
+  });
+  html += '<path d="' + area + '" fill="var(--accent)" opacity="0.13"/>';
+  if (investedPts.length > 1) {
+    html += '<polyline fill="none" stroke="var(--dim)" stroke-width="1.6" stroke-dasharray="6 5" points="' +
+      pts.map(function (p, i) {
+        return p.invested != null ? x(i).toFixed(1) + "," + y(p.invested).toFixed(1) : "";
+      }).filter(Boolean).join(" ") + '"/>';
+  }
+  html += '<polyline fill="none" stroke="var(--green)" stroke-width="2.6" stroke-linejoin="round" points="' + line + '"/>';
+  if (pts.length <= 40) {
+    html += pts.map(function (p, i) {
+      return '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p.value).toFixed(1) +
+        '" r="4" fill="var(--surface)" stroke="var(--green)" stroke-width="2.2"/>';
+    }).join("");
+  }
+  html += '<text x="' + padL + '" y="' + (H - 10) + '" font-size="14" font-weight="600" fill="var(--dim)">' +
+    fmtDateEs(pts[0].date) + "</text>"
+    + '<text x="' + (W - padR) + '" y="' + (H - 10) + '" font-size="14" font-weight="600" fill="var(--dim)" text-anchor="end">' +
+    fmtDateEs(pts[pts.length - 1].date) + "</text></svg>";
+  var first = pts[0], last = pts[pts.length - 1];
+  var change = last.value - first.value;
+  var changePct = first.value > 0 ? change / first.value * 100 : null;
+  html += '<p class="evo-summary"><span class="' + (change >= 0 ? "up" : "down") + '">' +
+    signedEur(change) + (changePct != null ? " · " + signedPct(changePct) : "") + "</span> " +
+    "<span>en el periodo, del " + fmtDateEs(first.date) + " al " + fmtDateEs(last.date) + "</span></p>"
+    + '<div class="legend"><span><span class="sw" style="border-color:var(--green);border-top-style:solid"></span>Valor</span>'
+    + '<span><span class="sw" style="border-color:var(--dim)"></span>Invertido valorado</span></div>'
+    + '<p class="foot-note">Un punto por foto diaria desde que importaste la cartera (' +
+    hist.length + (hist.length === 1 ? " punto" : " puntos") +
+    " hasta hoy). Las aportaciones del DCA también mueven el valor: la línea de invertido te deja separar lo que pusiste de lo que ganó el mercado.</p></div>";
+  return html;
+}
+
 function renderPortfolio() {
   var el = document.getElementById("cartera-content");
   if (!el) return;
@@ -1452,7 +2049,7 @@ function renderPortfolio() {
   var aiValue = aiViews.reduce(function (s, v) { return s + (v.value || 0); }, 0);
   var aiInvested = aiViews.reduce(function (s, v) { return s + v.pos.investedEur; }, 0);
   var html = "";
-  html += '<p class="pf-note"><strong>Guardada solo en este dispositivo.</strong> Tu cartera vive en el almacén local de este navegador/app y este dominio (unos pocos KB): no va dentro del <span class="mono">index.html</span>, no se sube a GitHub y quien abra tu enlace no la ve. Al sustituir el HTML en el mismo dominio se conserva. Si cambias de móvil, de navegador o borras sus datos, impórtala de nuevo desde tu respaldo.</p>';
+  html += '<p class="foot-note" style="margin-top:0"><strong>Guardada solo en este dispositivo</strong>: no va en el HTML ni se sube a GitHub. Al sustituir el archivo en el mismo dominio se conserva.</p>';
   if (!portfolioStorageOk) {
     html += '<p class="pf-warning"><strong>Este navegador no está dejando guardar datos locales.</strong> La cartera se verá mientras no cierres la página, pero exporta un respaldo antes de salir.</p>';
   }
@@ -1463,24 +2060,47 @@ function renderPortfolio() {
   } else {
     var result = totalValue - valuedInvested;
     var resultPct = valuedInvested > 0 ? result / valuedInvested * 100 : null;
-    html += '<div class="grid">'
-      + pfStat("Invertido", fmtN(totalInvested, "€"), views.length + " posiciones")
-      + pfStat("Valor actual aprox.", valued.length ? fmtN(totalValue, "€") : "—",
-          unvaluedInvested > 0 ? "excluye " + fmtN(unvaluedInvested, "€") + " sin valorar" : "al cierre de la foto")
-      + pfStat("Resultado aprox.", valued.length ? signedEur(result) : "—",
-          resultPct != null ? signedPct(resultPct) + " sobre lo invertido valorado" : "")
-      + pfStat("Factor IA / semiconductores",
-          totalValue > 0 && aiViews.some(function (v) { return v.value != null; }) ? fmtN(aiValue / totalValue * 100) + " %" : "—",
-          aiViews.length ? aiViews.map(function (v) { return v.pos.ticker; }).join(", ") +
-            " · " + fmtN(totalInvested ? aiInvested / totalInvested * 100 : 0) + " % de lo invertido" : "sin posiciones de ese factor")
-      + "</div>";
-    html += '<p class="foot-note">Valoración aproximada: cruza tus precios medios con el cierre de la foto suponiendo el cambio de divisa de tu precio medio, sin comisiones ni efecto divisa actual. El dato exacto sigue siendo el de Trade Republic.</p>';
-    html += '<ul class="pf-list">' + views.map(function (v) {
+    var aiPct = totalValue > 0 && aiViews.some(function (v) { return v.value != null; })
+      ? aiValue / totalValue * 100 : null;
+    html += '<div class="balance"><div class="lbl">Valor actual aproximado</div>'
+      + '<div class="total">' + (valued.length ? fmtN(totalValue, "€") : "—") + '</div>'
+      + '<div class="perf' + (result < 0 ? " neg" : "") + '">'
+      + (valued.length ? signedEur(result) + " · " + signedPct(resultPct) : "sin posiciones valoradas")
+      + ' <span>sobre lo invertido valorado</span></div>'
+      + '<div class="balance-grid">'
+      + '<div><span>Invertido</span><b>' + fmtN(totalInvested, "€") + '</b></div>'
+      + '<div><span>Posiciones</span><b>' + views.length + '</b></div>'
+      + '<div><span>IA / semis</span><b>' + (aiPct != null ? fmtN(aiPct) + " %" : "—") + '</b></div>'
+      + '</div></div>';
+    if (unvaluedInvested > 0) {
+      html += '<p class="foot-note">El valor excluye ' + fmtN(unvaluedInvested, "€") + ' sin valorar por falta de precio medio en la divisa de cotización.</p>';
+    }
+    recordPortfolioSnapshot(totalValue, valuedInvested, valued.length);
+    html += evolutionHTML();
+    var allocBase = totalValue > 0 ? totalValue : totalInvested;
+    html += '<div class="alloc-card"><h3>Distribución</h3><div class="alloc-bar" aria-hidden="true">'
+      + views.map(function (v, i) {
+          var w = allocBase > 0 ? (v.value != null ? v.value : v.pos.investedEur) / allocBase * 100 : 0;
+          return '<span style="width:' + w.toFixed(2) + '%;background:' + companyBadge(v.pos.ticker).color + '"></span>';
+        }).join("")
+      + '</div><div class="alloc-legend">'
+      + views.map(function (v, i) {
+          var w = allocBase > 0 ? (v.value != null ? v.value : v.pos.investedEur) / allocBase * 100 : 0;
+          return '<div><i style="background:' + companyBadge(v.pos.ticker).color + '"></i>'
+            + esc(v.pos.ticker) + '<b>' + fmtN(w) + ' %</b></div>';
+        }).join("")
+      + '</div>'
+      + (aiViews.length ? '<p class="foot-note">Factor IA / semiconductores: ' + esc(aiViews.map(function (v) { return v.pos.ticker; }).join(", "))
+          + ' · ' + fmtN(totalInvested ? aiInvested / totalInvested * 100 : 0) + ' % de lo invertido.</p>' : '')
+      + '<p class="foot-note">Valoración aproximada al cierre de la foto, suponiendo el cambio de divisa de tu precio medio, sin comisiones ni efecto divisa actual. El dato exacto sigue siendo el de Trade Republic.</p></div>';
+    html += '<h3 class="sec">Posiciones</h3>';
+    html += '<div class="pos-card"><ul class="pf-list">' + views.map(function (v) {
       var p = v.pos, a = v.analysis, d = v.data;
       var cur = d ? (CUR[d.currency] || d.currency) : "";
       var weight = v.value != null && totalValue > 0 ? v.value / totalValue * 100 : null;
       var badges = "";
-      if (a) badges += '<span class="badge"><span class="w-dot" style="background:' + trafficColor(a.traffic) +
+      if (a) badges += '<span class="badge ' + (a.traffic === "green" ? "good" : a.traffic === "red" ? "bad" : "warn") +
+        '"><span class="w-dot" style="background:' + trafficColor(a.traffic) +
         '"></span>' + esc(TRAFFIC_LABEL[a.traffic]) + " · " + fmtScore(a.score) + "/" + a.scoreMax + "</span>";
       if (DCA_TICKERS.indexOf(p.ticker) >= 0) badges += '<span class="badge">DCA jueves · 10 €</span>';
       if (p.approx) badges += '<span class="badge warn">Aproximado por DCA: corrígelo con Trade Republic</span>';
@@ -1494,12 +2114,15 @@ function renderPortfolio() {
       var listingLabel = p.avgListing != null
         ? "medio " + fmtN(p.avgListing, CUR[p.avgListingCurrency] || p.avgListingCurrency)
         : p.avgUsd != null ? "medio " + fmtN(p.avgUsd, "$") : "sin precio medio en divisa de cotización";
-      var card = '<li class="pf-pos"><div class="pf-head"><div><div class="pf-sym">' + esc(p.ticker) +
-        '</div><div class="pf-name">' + esc(d ? d.name : "Fuera de la foto actual") + "</div></div><div>" +
-        '<div class="pf-value">' + (v.value != null ? fmtN(v.value, "€") : "sin valorar") + "</div>" +
-        '<div class="pf-result ' + (v.resultEur != null && v.resultEur < 0 ? "down" : "up") + '">' +
-        (v.resultEur != null ? signedEur(v.resultEur) + " · " + signedPct(v.resultPct) : "") + "</div></div></div>";
-      if (badges) card += '<div class="pf-badges">' + badges + "</div>";
+      var card = '<li class="pf-pos"><details><summary><div class="pf-row">'
+        + badgeHTML(p.ticker)
+        + '<div class="pf-main"><div class="pf-sym">' + esc(p.ticker) + '</div>'
+        + '<div class="pf-name">' + esc(d ? d.name : "Fuera de la foto actual") + "</div></div><div>"
+        + '<div class="pf-value">' + (v.value != null ? fmtN(v.value, "€") : "sin valorar") + "</div>"
+        + '<div class="pf-result ' + (v.resultEur != null && v.resultEur < 0 ? "down" : "up") + '">'
+        + (v.resultEur != null ? signedEur(v.resultEur) + " · " + signedPct(v.resultPct) : "") + "</div></div></div>";
+      if (badges) card += '<div class="pf-meta">' + badges + "</div>";
+      card += '</summary><div class="pf-detail">';
       if (v.unvaluedReason) card += '<p class="foot-note">' + esc(v.unvaluedReason) + "</p>";
       card += '<div class="grid">'
         + pfStat("Invertido", fmtN(p.investedEur, "€"), weight != null ? "peso " + fmtN(weight) + " % de la cartera" : "")
@@ -1510,7 +2133,7 @@ function renderPortfolio() {
         + pfStat("Distancia a invalidación", v.stopDistancePct != null ? signedPct(v.stopDistancePct) : "—",
             a ? "semáforo " + (a.traffic === "green" ? "verde" : a.traffic === "red" ? "rojo" : "ámbar") : "")
         + "</div>";
-      card += '<details class="pf-tool"><summary>Editar ' + esc(p.ticker) + "</summary>"
+      card += '<h3 class="sec" style="margin-top:18px">Editar ' + esc(p.ticker) + "</h3>"
         + '<p class="foot-note">Al guardar se asume que estas cifras ya incluyen los DCA vencidos hasta hoy, para no contarlos dos veces. Guardar también quita la marca de aproximado.</p>'
         + '<div class="pf-form">'
         + '<div class="field"><label for="pf-inv-' + esc(p.ticker) + '">Invertido (€)</label><input id="pf-inv-' + esc(p.ticker) + '" inputmode="decimal" value="' + p.investedEur.toFixed(2) + '" /></div>'
@@ -1520,14 +2143,19 @@ function renderPortfolio() {
         + '<div class="copy-row"><button class="btn-ghost" type="button" data-pf-save="' + esc(p.ticker) + '">Guardar corrección</button>'
         + (p.approx ? '<button class="btn-ghost" type="button" data-pf-corrected="' + esc(p.ticker) + '">Ya está corregido con Trade Republic</button>' : "")
         + '<button class="btn-danger" type="button" data-pf-remove="' + esc(p.ticker) + '">Quitar posición</button></div>'
-        + "</details></li>";
+        + "</div></details></li>";
       return card;
-    }).join("") + "</ul>";
+    }).join("") + "</ul></div>";
   }
 
   // DCA automático aproximado
   var next = nextDcaDate();
-  html += '<h3 class="sec">DCA automático de los jueves</h3>';
+  html += '<div class="dca-strip"><span class="ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>'
+    + '<div><b>DCA de los jueves · 50 €</b><p>10 € en ' + DCA_TICKERS.join(", ")
+    + (next ? ' · próximo: <strong>' + fmtDateEs(next) + '</strong>' : '')
+    + (portfolio.dcaEnabled ? ' · automático aproximado activado' : ' · automático pausado en esta página')
+    + '</p></div></div>';
+  html += '<details class="fold"><summary>DCA automático: cómo funciona y ajustes</summary><div class="fold-body">';
   html += "<p>" + DCA_TICKERS.join(", ") + ": <strong>10 € en cada uno</strong> (50 € en total) cada jueves desde el " +
     fmtDateEs(DCA_START) + ". Al abrir la página tras un jueves vencido, se suman solos a tu cartera local usando el cierre disponible de la foto y se recalcula tu precio medio. Es <strong>aproximado</strong>: Trade Republic ejecuta a su precio en € y con su cambio, así que corrige cada posición con su dato real cuando quieras.</p>";
   html += '<label class="pf-check"><input type="checkbox" id="pf-dca-enabled"' +
@@ -1558,15 +2186,16 @@ function renderPortfolio() {
       }).join("") + "</ul>";
   }
 
+  html += "</div></details>";
   // Herramientas: importar, añadir, exportar, borrar
   html += '<div class="pf-tools">';
-  html += '<details class="pf-tool"' + (views.length ? "" : " open") + "><summary>Importar cartera pegando un texto</summary>"
+  html += '<details class="fold"' + (views.length ? "" : " open") + '><summary>Importar cartera pegando un texto</summary><div class="fold-body">'
     + '<p class="foot-note">Una línea por valor: <span class="mono">TICKER; invertido €; precio medio €; precio medio $</span> (el precio en $ es opcional, pero ayuda a valorar y a aplicar el DCA). También acepta el formato por bloques con «Invertido:» y «Precio medio:», y un respaldo JSON exportado desde aquí. Importar sustituye la cartera de este dispositivo y asume que las cifras ya incluyen los DCA vencidos hasta hoy.</p>'
     + '<label class="sr-only" for="pf-import-text">Texto de la cartera a importar</label>'
     + '<textarea class="pf-text" id="pf-import-text" placeholder="TICKER; invertido €; precio medio €; precio medio $"></textarea>'
     + '<div class="copy-row"><button class="btn-accent" type="button" id="pf-import-btn">Importar en este dispositivo</button></div>'
-    + "</details>";
-  html += '<details class="pf-tool"><summary>Añadir una posición a mano</summary>'
+    + "</div></details>";
+  html += '<details class="fold"><summary>Añadir una posición a mano</summary><div class="fold-body">'
     + '<div class="pf-form">'
     + '<div class="field"><label for="pf-new-ticker">Ticker</label><input id="pf-new-ticker" list="pf-tickers" autocapitalize="characters" autocorrect="off" placeholder="NVDA, SAN.MC…" /></div>'
     + '<datalist id="pf-tickers">' + SYMBOLS.map(function (s) { return '<option value="' + esc(s) + '"></option>'; }).join("") + "</datalist>"
@@ -1575,9 +2204,9 @@ function renderPortfolio() {
     + '<div class="field"><label for="pf-new-avglist">Precio medio en divisa de cotización</label><input id="pf-new-avglist" inputmode="decimal" placeholder="Opcional" /></div>'
     + "</div>"
     + '<div class="copy-row"><button class="btn-ghost" type="button" id="pf-add-btn">Añadir posición</button></div>'
-    + "</details>";
-  html += '<details class="pf-tool"><summary>Exportar respaldo y ajustes</summary>'
-    + '<p class="foot-note">El respaldo lleva tus posiciones y el estado del DCA. Guárdalo fuera del móvil: con él puedes recuperar la cartera si cambias de dispositivo o borras los datos del navegador. No lo publiques: es tu cartera.</p>'
+    + "</div></details>";
+  html += '<details class="fold" id="pf-export-details"><summary>Exportar respaldo y ajustes</summary><div class="fold-body">'
+    + '<p class="foot-note">El respaldo lleva tus posiciones, el estado del DCA y el histórico de evolución. Guárdalo fuera del móvil: con él puedes recuperar la cartera si cambias de dispositivo o borras los datos del navegador. No lo publiques: es tu cartera.</p>'
     + '<label class="sr-only" for="pf-export-text">Respaldo de la cartera</label>'
     + '<textarea class="pf-text" id="pf-export-text" readonly placeholder="Pulsa «Generar respaldo» y aparecerá aquí."></textarea>'
     + '<div class="copy-row"><button class="btn-ghost" type="button" id="pf-export-btn">Generar respaldo</button>'
@@ -1586,7 +2215,7 @@ function renderPortfolio() {
     + '<div class="pf-form"><div class="field"><label for="pf-fx">Cambio €/$ aproximado (opcional)</label><input id="pf-fx" inputmode="decimal" placeholder="Solo si falta precio medio en $" value="' + (portfolio.fxUsdPerEur != null ? portfolio.fxUsdPerEur : "") + '" /></div></div>'
     + '<div class="copy-row"><button class="btn-ghost" type="button" id="pf-fx-save">Guardar cambio €/$</button></div>'
     + '<div class="copy-row"><button class="btn-danger" type="button" id="pf-delete-btn">Borrar la cartera de este dispositivo</button></div>'
-    + "</details>";
+    + "</div></details>";
   html += "</div>";
   el.innerHTML = html;
   bindPortfolio();
@@ -1600,7 +2229,8 @@ function portfolioBackupText() {
     dcaEnabled: portfolio.dcaEnabled,
     dcaLastApplied: portfolio.dcaLastApplied,
     dcaLog: portfolio.dcaLog,
-    fxUsdPerEur: portfolio.fxUsdPerEur
+    fxUsdPerEur: portfolio.fxUsdPerEur,
+    history: portfolio.history || []
   }, null, 2);
 }
 function setPortfolioFeedback(msg) {
@@ -1612,6 +2242,12 @@ function findPosition(ticker) {
   return portfolio.positions.filter(function (p) { return p.ticker === ticker; })[0] || null;
 }
 function bindPortfolio() {
+  document.querySelectorAll("[data-evo-range]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      evoRange = b.getAttribute("data-evo-range");
+      renderPortfolio();
+    });
+  });
   var importText = document.getElementById("pf-import-text");
   var importBtn = document.getElementById("pf-import-btn");
   if (importText) importText.addEventListener("input", function () {
@@ -1633,20 +2269,24 @@ function bindPortfolio() {
     }
     importArmed = false;
     portfolio.positions = parsed.positions;
+    state.plans = {};
     if (parsed.backup && parsed.backup.dcaLastApplied) {
       portfolio.dcaLastApplied = parsed.backup.dcaLastApplied;
       portfolio.dcaLog = Array.isArray(parsed.backup.dcaLog) ? parsed.backup.dcaLog.slice(0, 30) : [];
       portfolio.dcaEnabled = parsed.backup.dcaEnabled !== false;
       portfolio.fxUsdPerEur = cleanNum(parsed.backup.fxUsdPerEur);
+      portfolio.history = sanitizeHistory(parsed.backup.history);
       savePortfolio();
       applyPendingDca();
     } else {
+      portfolio.history = []; // cartera nueva: el historico nace hoy, sin pasado inventado
       setDcaBaseline();
       savePortfolio();
     }
     portfolioFeedback = "Cartera importada: " + parsed.positions.length +
       " posiciones guardadas solo en este dispositivo. Los próximos jueves de DCA se aplicarán solos al abrir la página.";
     renderPortfolio();
+    renderReading();
   });
   var addBtn = document.getElementById("pf-add-btn");
   if (addBtn) addBtn.addEventListener("click", function () {
@@ -1669,6 +2309,7 @@ function bindPortfolio() {
       return;
     }
     portfolio.positions.push(pos);
+    delete state.plans[pos.ticker];
     if (DCA_TICKERS.indexOf(pos.ticker) >= 0) {
       var last = lastDcaDue();
       if (last) portfolio.dcaLastApplied[pos.ticker] = last;
@@ -1676,6 +2317,7 @@ function bindPortfolio() {
     savePortfolio();
     portfolioFeedback = pos.ticker + " añadida a tu cartera local.";
     renderPortfolio();
+    renderReading();
   });
   document.querySelectorAll("[data-pf-save]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -1697,6 +2339,7 @@ function bindPortfolio() {
         pos.avgUsd = pos.avgListingCurrency === "USD" ? avgListing : pos.avgUsd;
       }
       pos.approx = false;
+      delete state.plans[ticker];
       if (DCA_TICKERS.indexOf(ticker) >= 0) {
         var last = lastDcaDue();
         if (last) portfolio.dcaLastApplied[ticker] = last;
@@ -1704,6 +2347,7 @@ function bindPortfolio() {
       savePortfolio();
       portfolioFeedback = ticker + " corregida con tus cifras y guardada en este dispositivo.";
       renderPortfolio();
+    renderReading();
     });
   });
   document.querySelectorAll("[data-pf-corrected]").forEach(function (btn) {
@@ -1725,9 +2369,11 @@ function bindPortfolio() {
         return;
       }
       portfolio.positions = portfolio.positions.filter(function (p) { return p.ticker !== ticker; });
+      delete state.plans[ticker];
       savePortfolio();
       portfolioFeedback = ticker + " quitada de tu cartera local.";
       renderPortfolio();
+    renderReading();
     });
   });
   var dcaToggle = document.getElementById("pf-dca-enabled");
@@ -1792,8 +2438,10 @@ function bindPortfolio() {
     deleteArmed = false;
     try { window.localStorage.removeItem(PORTFOLIO_KEY); } catch (e) { /* sin almacén */ }
     portfolio = defaultPortfolio();
+    state.plans = {};
     portfolioFeedback = "Cartera borrada de este dispositivo. Si tienes respaldo, puedes importarla cuando quieras.";
     renderPortfolio();
+    renderReading();
   });
 }
 // Al descargar index.html para GitHub, la cartera local NO debe viajar dentro:
@@ -1816,7 +2464,16 @@ function cleanPageHTML() {
     if (field.tagName === "TEXTAREA") field.textContent = "";
   });
   clone.querySelectorAll("option").forEach(function (opt) { opt.removeAttribute("selected"); });
-  clone.querySelectorAll("nav.tabbar a").forEach(function (a) { a.classList.remove("active"); });
+  clone.querySelectorAll("nav.tabbar a").forEach(function (a) {
+    a.classList.toggle("active", a.getAttribute("data-tab") === "lectura");
+    a.removeAttribute("aria-current");
+  });
+  clone.querySelectorAll(".screen").forEach(function (sec) {
+    var isLectura = sec.id === "lectura";
+    sec.classList.toggle("active", isLectura);
+    if (isLectura) sec.removeAttribute("hidden"); else sec.setAttribute("hidden", "");
+  });
+  clone.querySelectorAll("details").forEach(function (d) { d.removeAttribute("open"); });
   var feedback = clone.querySelector("#copy-feedback");
   if (feedback) feedback.textContent = "";
   return "<!doctype html>\n" + clone.outerHTML;
@@ -1843,7 +2500,7 @@ document.getElementById("search-form").addEventListener("submit", function (e) {
   var sym = DATA[raw] ? raw : ALIASES[raw];
   if (!sym || !DATA[sym]) {
     err.hidden = false;
-    err.textContent = "«" + raw + "» no está en esta foto: trae " + SYMBOLS.join(", ") + " al cierre del 18 de diciembre. En la versión de GitHub, la lista se amplía en el script de actualización.";
+    err.textContent = "«" + raw + "» no está en esta foto: trae " + SYMBOLS.join(", ") + " al cierre del " + fmtDateEs(snapshotDate()) + ". En la versión de GitHub, la lista se amplía en el script de actualización.";
     return;
   }
   err.hidden = true;
@@ -1932,18 +2589,66 @@ if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.
   document.getElementById("install-note").textContent = "Ya la estás usando instalada, como app. 🦉";
 }
 
-// Pestaña activa según sección visible
-var tabs = document.querySelectorAll("nav.tabbar a");
-function setActive(id) {
-  tabs.forEach(function (t) { t.classList.toggle("active", t.getAttribute("data-tab") === id); });
+// Navegación real entre pantallas independientes (Lectura, Lista, Cartera, Ajustes).
+var SCREENS = ["lectura", "lista", "cartera", "ajustes"];
+var LEGACY_HASH = { instalar: "ajustes", github: "ajustes", copias: "ajustes", "como-lee": "ajustes" };
+function showScreen(id, updateHash) {
+  var legacy = LEGACY_HASH[id];
+  var target = SCREENS.indexOf(id) >= 0 ? id : (legacy || "lectura");
+  SCREENS.forEach(function (name) {
+    var sec = document.getElementById(name);
+    var on = name === target;
+    sec.classList.toggle("active", on);
+    if (on) sec.removeAttribute("hidden"); else sec.setAttribute("hidden", "");
+  });
+  document.querySelectorAll("nav.tabbar a").forEach(function (a) {
+    var on = a.getAttribute("data-tab") === target;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  if (legacy) {
+    var fold = document.getElementById(id);
+    if (fold && fold.tagName === "DETAILS") fold.open = true;
+  }
+  if (updateHash && window.location.hash !== "#" + target) {
+    window.history.replaceState(null, "", "#" + target);
+  }
+  window.scrollTo(0, 0);
 }
-if ("IntersectionObserver" in window) {
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
-  }, { rootMargin: "-40% 0px -55% 0px" });
-  ["lectura", "lista", "cartera", "instalar", "github"].forEach(function (id) { io.observe(document.getElementById(id)); });
+document.querySelectorAll("nav.tabbar a").forEach(function (a) {
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    showScreen(a.getAttribute("data-tab"), true);
+  });
+});
+window.addEventListener("hashchange", function () {
+  showScreen(window.location.hash.replace("#", ""), false);
+});
+var goExport = document.getElementById("go-export");
+if (goExport) goExport.addEventListener("click", function () {
+  showScreen("cartera", true);
+  var det = document.getElementById("pf-export-details");
+  if (det) { det.open = true; det.scrollIntoView({ behavior: "smooth", block: "start" }); }
+});
+
+// Fecha de la foto derivada de los datos (nunca texto fijo caducado).
+function updateSnapshotLabel() {
+  var iso = snapshotDate();
+  var label = document.getElementById("snapshot-label");
+  var count = document.getElementById("snapshot-count");
+  if (iso && label) {
+    var parts = iso.split("-").map(Number);
+    var d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+    var dias = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+    var meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+      "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+    label.textContent = "Foto al cierre del " + dias[d.getUTCDay()] + " " + parts[2] +
+      " de " + meses[parts[1] - 1] + " de " + parts[0];
+  }
+  if (count) count.textContent = SYMBOLS.length + " valores · lectura técnica, no recomendación";
 }
-setActive("lectura");
+updateSnapshotLabel();
+showScreen(window.location.hash.replace("#", "") || "lectura", false);
 
 var dcaAppliedOnOpen = applyPendingDca();
 if (dcaAppliedOnOpen.length) {
