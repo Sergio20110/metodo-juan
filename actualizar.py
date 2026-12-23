@@ -7,6 +7,18 @@ Para añadir un valor, mete su ticker en TICKERS y vuelve a ejecutarlo.
 También descarga EUR/USD y USD/CAD para el bloque FX: con ellos la página
 deriva el precio medio en CAD de Barrick desde el guardado en $ USA.
 
+Cierre a nulo (corregido en la 2.5): la fuente a veces devuelve la
+última vela de EE. UU./Canadá con apertura, máximo, mínimo y volumen
+pero el cierre a nulo (así llegó el 22-12-2026 para los 14 valores de
+EE. UU./Canadá, mientras Santander y las divisas venían completos).
+Descartar esa vela dejaba la foto atrasada un día aunque el cierre sí
+venía en la misma respuesta: en meta.regularMarketPrice, con
+meta.regularMarketTime a la hora de cierre de esa sesión. Solo se
+completa el cierre desde ahí si la fecha de regularMarketTime (en la
+zona horaria de la bolsa) coincide con la de la vela y el precio cae
+dentro de su rango máximo/mínimo; si no, la vela se descarta y el
+valor queda pendiente como hasta ahora. Nunca se inventa un cierre.
+
 Regla de fechas (corregida en la 2.4): la foto tiene una fecha objetivo,
 el último cierre completo común que la fuente ya trae. Ningún valor se
 presenta como actualizado si su última vela es anterior a esa fecha: se
@@ -65,20 +77,53 @@ def fecha_limite(ahora=None):
 
 
 def descargar(ticker):
-    url = ("https://query1.finance.yahoo.com/v8/finance/chart/"
-           f"{ticker}?range=7mo&interval=1d")
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        datos = json.load(r)
+    # query2 es el mismo servicio en otro host: si query1 falla o limita
+    # la IP del runner, se reintenta ahí antes de dar el valor por caído.
+    ultimo_error = None
+    for host in ("query1", "query2"):
+        url = (f"https://{host}.finance.yahoo.com/v8/finance/chart/"
+               f"{ticker}?range=7mo&interval=1d")
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                datos = json.load(r)
+            return parsear(ticker, datos)
+        except Exception as e:
+            ultimo_error = e
+    raise ultimo_error
+
+
+def parsear(ticker, datos):
     resultado = datos["chart"]["result"][0]
     meta = resultado["meta"]
     q = resultado["indicators"]["quote"][0]
+    # Fecha de cada vela en la zona horaria de su bolsa, no en UTC: el
+    # timestamp es la apertura de la sesión (14:30 UTC en Nueva York,
+    # 08:00 UTC en Madrid) y en UTC podría caer en otro día natural.
+    try:
+        tz = ZoneInfo(meta.get("exchangeTimezoneName") or "UTC")
+    except Exception:
+        tz = datetime.timezone.utc
+    # Cierre de la última sesión según la misma respuesta. Solo se usa
+    # para completar una vela que venga sin cierre (ver cabecera, 2.5).
+    precio_meta = meta.get("regularMarketPrice")
+    hora_meta = meta.get("regularMarketTime")
+    fecha_meta = (datetime.datetime.fromtimestamp(hora_meta, tz)
+                  .strftime("%Y-%m-%d") if hora_meta else None)
     barras = []
     for i, ts in enumerate(resultado["timestamp"]):
-        fecha = datetime.datetime.fromtimestamp(
-            ts, datetime.timezone.utc).strftime("%Y-%m-%d")
+        fecha = datetime.datetime.fromtimestamp(ts, tz).strftime("%Y-%m-%d")
         o, h, l, c, v = (q["open"][i], q["high"][i], q["low"][i],
                          q["close"][i], q["volume"][i])
+        if c is None and None not in (o, h, l) \
+                and precio_meta is not None and fecha_meta == fecha:
+            tolerancia = max(0.01, abs(precio_meta) * 0.001)
+            if l - tolerancia <= precio_meta <= h + tolerancia:
+                c = precio_meta
+                print(f"{ticker}: la vela del {fecha} venía sin cierre; "
+                      f"completado con el precio de cierre de la misma "
+                      f"fuente (regularMarketPrice {precio_meta}, "
+                      f"regularMarketTime del {fecha_meta}).")
         if None in (o, h, l, c):
             continue
         barras.append([fecha, round(o, 4), round(h, 4), round(l, 4),
