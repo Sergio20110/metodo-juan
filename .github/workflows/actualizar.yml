@@ -40,3 +40,5 @@ jobs:
 # Actualización solicitada tras publicar la nueva versión.
 
 # Ejecutar actualización con soporte de divisas.
+
+# Ejecutar actualización con la nueva gestión de fechas.
