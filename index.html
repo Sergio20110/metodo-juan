@@ -74,6 +74,14 @@ form.search input::placeholder{text-transform:none;font-family:"Archivo",sans-se
   padding:20px;margin-top:12px;box-shadow:0 16px 36px rgba(18,58,41,.24)}
 .hero::after{content:"";position:absolute;right:-64px;top:-70px;width:205px;height:205px;border-radius:50%;
   border:36px solid rgba(159,211,86,.16);pointer-events:none}
+.hero.amber{background:#593a07;box-shadow:0 16px 36px rgba(89,58,7,.30)}
+.hero.amber::after{border-color:rgba(245,184,61,.22)}
+.hero.red{background:#571c14;box-shadow:0 16px 36px rgba(87,28,20,.32)}
+.hero.red::after{border-color:rgba(240,86,63,.22)}
+.hero.amber .lights{background:#2a1c04}
+.hero.red .lights{background:#2b0f0a}
+.hero.amber .change.up,.hero.red .change.up{color:#cdeea3}
+.hero.amber .change.down{color:#ffc4b8}
 .hero-top,.hero-main,.hero-foot{position:relative;z-index:1}
 .hero-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
 .ticker{font-size:38px;font-weight:900;letter-spacing:-.025em;line-height:1}
@@ -364,7 +372,7 @@ textarea.pf-text{width:100%;min-height:150px;resize:vertical;padding:12px;border
   <section id="ajustes" class="screen" aria-label="Ajustes" hidden>
     <div class="screen-head">
       <div><h2>Ajustes</h2><p>Instalación, actualización, copias y método.</p></div>
-      <div class="head-note">2.5</div>
+      <div class="head-note">2.6</div>
     </div>
 
     <div class="settings-group">
@@ -430,7 +438,7 @@ textarea.pf-text{width:100%;min-height:150px;resize:vertical;padding:12px;border
     </div>
 
     <p class="disclaimer">Lectura técnica automática sobre cierres diarios, con fines de aprendizaje. No es una recomendación de compra o venta ni asesoramiento financiero. La decisión de operar, y su riesgo, son tuyos.</p>
-    <p class="version">Método Juan 2.5</p>
+    <p class="version">Método Juan 2.6</p>
   </section>
 </main>
 
@@ -1632,7 +1640,7 @@ function renderReading() {
           fmtDateEs(snapInfo.commonDate) + "</span>")
     : "";
   var html = '<article aria-label="Lectura de ' + esc(sym) + '">';
-  html += '<div class="hero"><div class="hero-top"><div><div class="ticker">' + esc(sym) + '</div>'
+  html += '<div class="hero ' + a.traffic + '"><div class="hero-top"><div><div class="ticker">' + esc(sym) + '</div>'
     + '<div class="name">' + esc(d.name) + " · cierre " + fmtDateEs(a.lastDate) + dateTag + '</div></div>'
     + '<div class="score-box"><div class="score-num">' + fmtScore(a.score) + '<span style="font-size:19px;opacity:.65">/' + a.scoreMax + '</span></div>'
     + '<div class="score-lab">criterio «ahora sí»</div></div></div>';
