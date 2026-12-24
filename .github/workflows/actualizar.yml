@@ -16,7 +16,19 @@ jobs:
       - name: Comprobar hora peninsular
         id: hora
         run: |
-          if [ "${{ github.event_name }}" != "schedule" ] || [ "$(TZ=Europe/Madrid date +%H)" = "22" ]; then
+          # GitHub puede retrasar la tarea programada varias horas (la del
+          # 23-12-2026 llegó a la 01:37 y el filtro antiguo, que solo
+          # aceptaba las 22, la descartó). Se acepta cualquier ejecución
+          # entre las 22:00 y las 07:59 peninsulares: actualizar.py ya
+          # impide mezclar la vela intradía y se queda con el último
+          # cierre completo. La ejecución de las 21:30 peninsulares
+          # (la pensada para el horario de verano) sigue rechazada.
+          HORA="$(TZ=Europe/Madrid date +%H)"
+          case "$HORA" in
+            22|23|00|01|02|03|04|05|06|07) VENTANA=true ;;
+            *) VENTANA=false ;;
+          esac
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$VENTANA" = "true" ]; then
             echo "ejecutar=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@v4
